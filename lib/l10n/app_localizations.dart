@@ -1812,7 +1812,7 @@ abstract class AppLocalizations {
   /// One line about what the app does.
   ///
   /// In en, this message translates to:
-  /// **'Paper to reminder. Bills, appointments, expiry dates and medicine times, offline, in English and Urdu.'**
+  /// **'Paper to reminder. Bills, appointments, expiry dates and medicine times, in English and Urdu. Everything but reading a paper works offline.'**
   String get aboutBody;
 
   /// Who built the app; opens their GitHub page.
@@ -2246,6 +2246,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paper'**
   String get itemPapersTitle;
+
+  /// Button on the paper screen: sends the paper to the reading server to fill in the details.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it for me'**
+  String get readPaper;
+
+  /// Shown while the reading server reads a paper.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the paper. This can take up to a minute.'**
+  String get readingProgress;
+
+  /// Title of the question asked before the first paper is sent for reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this paper to be read?'**
+  String get readConsentTitle;
+
+  /// Body of the question asked before the first paper is sent. Must stay accurate to Anthropic's API retention terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Yaadi sends the photo or PDF to its reading server, which asks Claude, an AI made by Anthropic, to read the details. Our server keeps nothing. Anthropic deletes it within 30 days, or keeps it longer only if it is flagged for breaking Anthropic\'s usage policy, and does not train its models on it. You check every detail before anything is saved.'**
+  String get readConsentBody;
+
+  /// Button that agrees to send papers for reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Send and read'**
+  String get readConsentAgree;
+
+  /// Shown when a paper could not be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the reading server. Check your connection, or type the details.'**
+  String get readProblemOffline;
+
+  /// Shown when the paper had nothing Yaadi could read.
+  ///
+  /// In en, this message translates to:
+  /// **'Yaadi couldn\'t find the details on this paper. Type them in instead.'**
+  String get readProblemUnreadable;
+
+  /// Shown when the reading server's hourly limit is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many papers were read in the last hour. Try again later, or type the details.'**
+  String get readProblemBusy;
+
+  /// Shown when the reading server failed or took too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading isn\'t working right now. Try again later, or type the details.'**
+  String get readProblemUnavailable;
+
+  /// Heading of the card at the top of the editor after a paper is read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from the paper'**
+  String get readReviewTitle;
+
+  /// Under the heading of the review card.
+  ///
+  /// In en, this message translates to:
+  /// **'Check each detail against the paper before saving.'**
+  String get readReviewBody;
+
+  /// Next to a value the reader was not sure of.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure, check this'**
+  String get readReviewCheck;
+
+  /// Next to a value the reader saw but could not use.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read this, type it in'**
+  String get readReviewMissing;
+
+  /// On the review card for a medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Yaadi never suggests a dose or a time. Type the times from the prescription.'**
+  String get readMedicineNote;
+
+  /// Settings switch: whether papers may be sent for reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Read papers with Claude'**
+  String get settingsReading;
+
+  /// Under the reading switch in Settings.
+  ///
+  /// In en, this message translates to:
+  /// **'A paper is sent to Yaadi\'s reading server and Anthropic only when you tap Read it for me.'**
+  String get settingsReadingHint;
+
+  /// Under a value on the review card: the words on the paper it was read from.
+  ///
+  /// In en, this message translates to:
+  /// **'On the paper: “{source}”'**
+  String readReviewSource(String source);
 }
 
 class _AppLocalizationsDelegate

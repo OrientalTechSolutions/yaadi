@@ -1211,7 +1211,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'Paper to reminder. Bills, appointments, expiry dates and medicine times, offline, in English and Urdu.';
+      'Paper to reminder. Bills, appointments, expiry dates and medicine times, in English and Urdu. Everything but reading a paper works offline.';
 
   @override
   String aboutMaker(String maker) {
@@ -1489,6 +1489,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemPapersTitle => 'Paper';
+
+  @override
+  String get readPaper => 'Read it for me';
+
+  @override
+  String get readingProgress =>
+      'Reading the paper. This can take up to a minute.';
+
+  @override
+  String get readConsentTitle => 'Send this paper to be read?';
+
+  @override
+  String get readConsentBody =>
+      'Yaadi sends the photo or PDF to its reading server, which asks Claude, an AI made by Anthropic, to read the details. Our server keeps nothing. Anthropic deletes it within 30 days, or keeps it longer only if it is flagged for breaking Anthropic\'s usage policy, and does not train its models on it. You check every detail before anything is saved.';
+
+  @override
+  String get readConsentAgree => 'Send and read';
+
+  @override
+  String get readProblemOffline =>
+      'Couldn\'t reach the reading server. Check your connection, or type the details.';
+
+  @override
+  String get readProblemUnreadable =>
+      'Yaadi couldn\'t find the details on this paper. Type them in instead.';
+
+  @override
+  String get readProblemBusy =>
+      'Too many papers were read in the last hour. Try again later, or type the details.';
+
+  @override
+  String get readProblemUnavailable =>
+      'Reading isn\'t working right now. Try again later, or type the details.';
+
+  @override
+  String get readReviewTitle => 'Read from the paper';
+
+  @override
+  String get readReviewBody =>
+      'Check each detail against the paper before saving.';
+
+  @override
+  String get readReviewCheck => 'Not sure, check this';
+
+  @override
+  String get readReviewMissing => 'Couldn\'t read this, type it in';
+
+  @override
+  String get readMedicineNote =>
+      'Yaadi never suggests a dose or a time. Type the times from the prescription.';
+
+  @override
+  String get settingsReading => 'Read papers with Claude';
+
+  @override
+  String get settingsReadingHint =>
+      'A paper is sent to Yaadi\'s reading server and Anthropic only when you tap Read it for me.';
+
+  @override
+  String readReviewSource(String source) {
+    return 'On the paper: “$source”';
+  }
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).

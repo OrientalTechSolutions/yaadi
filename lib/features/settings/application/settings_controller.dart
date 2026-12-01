@@ -63,6 +63,13 @@ class SettingsController extends AsyncNotifier<AppSettings> {
     household?.name,
   );
 
+  /// Whether papers may be sent to the reading server and Anthropic.
+  Future<void> setReadingAgreed(bool agreed) => _save(
+    (settings) => settings.copyWith(readingAgreed: agreed),
+    SettingKeys.readingAgreed,
+    '$agreed',
+  );
+
   /// Stores the reminder choices. Only the keys that changed are written.
   Future<void> setReminders(ReminderPrefs reminders) async {
     final previous = state.value ?? const AppSettings();

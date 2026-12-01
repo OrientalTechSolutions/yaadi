@@ -6,13 +6,17 @@ import 'app.dart';
 import 'core/error_redaction.dart';
 import 'core/licenses.dart';
 import 'features/capture/application/capture_providers.dart';
+import 'features/capture/data/http_paper_reader.dart';
 import 'features/capture/data/phone_capture.dart';
 import 'features/reminders/application/reminder_providers.dart';
 import 'features/reminders/data/local_notifications_gateway.dart';
 
-/// Paper capture is turned on with `--dart-define=YAADI_CAPTURE=true` until
-/// reading works end to end (M3).
-const _captureEnabled = bool.fromEnvironment('YAADI_CAPTURE');
+/// The reading server, for example `https://reader.example.com/`. Without
+/// it papers are still scanned and kept, and their details are typed in.
+const _readerUrl = String.fromEnvironment('YAADI_READER_URL');
+
+/// Sent as `x-yaadi-key` when the server sets `APP_KEY`.
+const _readerKey = String.fromEnvironment('YAADI_READER_KEY');
 
 void main() {
   redactErrorsInRelease();
@@ -31,8 +35,15 @@ void main() {
             LocalNotificationsGateway(),
           ),
         // The scanner needs Google Play services, so Android only.
-        if (android && _captureEnabled)
+        if (android)
           captureGatewayProvider.overrideWithValue(phoneCaptureGateway()),
+        if (android && _readerUrl != '')
+          paperReaderProvider.overrideWithValue(
+            httpPaperReader(
+              Uri.parse(_readerUrl),
+              appKey: _readerKey == '' ? null : _readerKey,
+            ),
+          ),
       ],
       child: const YaadiApp(),
     ),
