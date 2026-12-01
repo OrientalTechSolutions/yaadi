@@ -1487,4 +1487,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get captureProblemSeveral => 'ایک وقت میں ایک ہی کاغذ شیئر کریں۔';
+
+  @override
+  String get itemPapersTitle => 'کاغذ';
 }

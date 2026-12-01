@@ -2240,6 +2240,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share one paper at a time.'**
   String get captureProblemSeveral;
+
+  /// Heading on an item page above the photos and PDFs kept with the item.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get itemPapersTitle;
 }
 
 class _AppLocalizationsDelegate

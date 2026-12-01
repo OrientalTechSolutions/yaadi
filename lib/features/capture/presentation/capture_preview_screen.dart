@@ -6,7 +6,9 @@ import '../domain/captured_paper.dart';
 
 /// Shows a captured paper before anything is done with it.
 ///
-/// The paper lives only in memory here: leaving this screen drops it.
+/// The paper lives only in memory here: leaving this screen, or the editor
+/// without saving, drops it. Saving keeps it with the new item, inside the
+/// vault.
 class CapturePreviewScreen extends StatelessWidget {
   const CapturePreviewScreen({required this.paper, super.key});
 
@@ -16,7 +18,7 @@ class CapturePreviewScreen extends StatelessWidget {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
-        builder: (_) => const ItemEditorScreen(),
+        builder: (_) => ItemEditorScreen(paper: paper),
       ),
     );
   }

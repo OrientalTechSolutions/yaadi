@@ -10,6 +10,7 @@
 
 - Add offers Scan a paper (Google's document scanner, camera or gallery, up to four pages), Choose a PDF, or Type it in.
 - "Share to Yaadi" for one photo or PDF from WhatsApp, the gallery or Files.
+- Saving the item keeps the paper with it, inside the encrypted vault (schema v2), and the item's page shows it; a photo opens full screen with pinch to zoom. Deleting the item deletes its papers, and Undo brings them back.
 - Photos are scaled to 2576 px on the long edge and re-encoded without EXIF, so no location or camera details go anywhere. Every copy a scanner, picker or share leaves in the cache is deleted once read; nothing is saved to the gallery.
 
 ## Unreleased (Milestone 2)

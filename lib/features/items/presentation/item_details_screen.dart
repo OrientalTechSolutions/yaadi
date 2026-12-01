@@ -13,6 +13,7 @@ import '../../../core/widgets/message_view.dart';
 import '../../../core/widgets/messenger.dart';
 import '../../../core/widgets/user_text.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../capture/domain/captured_paper.dart';
 import '../../demo/presentation/demo_badge.dart';
 import '../../today/application/quick_actions.dart';
 import '../../today/domain/roll_forward.dart';
@@ -22,9 +23,11 @@ import '../application/items_providers.dart';
 import '../domain/completion.dart';
 import '../domain/item.dart';
 import '../domain/item_kind.dart';
+import '../domain/item_paper.dart';
 import 'item_labels.dart';
 import 'item_routes.dart';
 import 'item_tile.dart';
+import 'paper_photo_screen.dart';
 import 'reference_view.dart';
 
 /// Everything about one item, its history, and Edit and Delete.
@@ -231,6 +234,7 @@ class _Details extends ConsumerWidget {
                 label: Text(label),
               ),
             ),
+          _Papers(item: item),
           _History(item: item),
           const SizedBox(height: 16),
           // Sized to its text, so the line's semantic box (and the contrast
@@ -344,6 +348,76 @@ class _Fact extends StatelessWidget {
 
 /// Payments, completions and dose marks, newest first, and a way to take
 /// back the newest Paid or Done once its Undo has gone.
+/// The photos and PDFs kept with the item.
+class _Papers extends ConsumerWidget {
+  const _Papers({required this.item});
+
+  static const _thumbnailHeight = 200.0;
+
+  final Item item;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final papers = ref.watch(papersProvider(item.id)).value;
+    if (papers == null || papers.isEmpty) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+
+    Widget tile(ItemPaper paper) => switch (paper.format) {
+      PaperFormat.jpeg => Semantics(
+        button: true,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => PaperPhotoScreen(paper: paper),
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.memory(
+              paper.bytes,
+              height: _thumbnailHeight,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+              // Decoded small: a full photo is several megapixels.
+              cacheHeight: (_thumbnailHeight * pixelRatio).round(),
+              semanticLabel: l10n.capturePhotoLabel,
+            ),
+          ),
+        ),
+      ),
+      PaperFormat.pdf => ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(
+          Icons.picture_as_pdf_outlined,
+          color: theme.colorScheme.primary,
+        ),
+        title: Text(l10n.capturePdfPages(paper.pageCount)),
+      ),
+    };
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Heading(
+            l10n.itemPapersTitle,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          for (final paper in papers)
+            Padding(padding: const EdgeInsets.only(top: 8), child: tile(paper)),
+        ],
+      ),
+    );
+  }
+}
+
 class _History extends ConsumerWidget {
   const _History({required this.item});
 

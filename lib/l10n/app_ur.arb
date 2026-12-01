@@ -356,5 +356,6 @@
   "captureProblemUnavailable": "اسکینر نہیں کھل سکا۔ گوگل پلے سروسز اپ ڈیٹ کریں، یا تفصیل خود لکھیں۔",
   "captureProblemTooLarge": "یہ فائل 8 MB سے بڑی ہے۔",
   "captureProblemUnsupported": "یادی صرف تصویریں اور پی ڈی ایف پڑھ سکتا ہے۔",
-  "captureProblemSeveral": "ایک وقت میں ایک ہی کاغذ شیئر کریں۔"
+  "captureProblemSeveral": "ایک وقت میں ایک ہی کاغذ شیئر کریں۔",
+  "itemPapersTitle": "کاغذ"
 }

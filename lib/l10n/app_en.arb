@@ -2026,5 +2026,9 @@
   "captureProblemSeveral": "Share one paper at a time.",
   "@captureProblemSeveral": {
     "description": "Shown when several files are shared to Yaadi at once."
+  },
+  "itemPapersTitle": "Paper",
+  "@itemPapersTitle": {
+    "description": "Heading on an item page above the photos and PDFs kept with the item."
   }
 }

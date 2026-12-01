@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaadi/features/capture/domain/captured_paper.dart';
 import 'package:yaadi/features/capture/presentation/capture_preview_screen.dart';
+import 'package:yaadi/features/items/presentation/item_details_screen.dart';
 import 'package:yaadi/features/items/presentation/item_editor_screen.dart';
+import 'package:yaadi/features/items/presentation/paper_photo_screen.dart';
 
 import '../../support/fake_capture.dart';
 import '../../support/fake_storage.dart';
@@ -59,6 +61,73 @@ void main() {
     expect(find.byType(ItemEditorScreen), findsOneWidget);
     // The editor replaced the preview, so closing it goes back home.
     expect(find.byType(CapturePreviewScreen), findsNothing);
+  });
+
+  testWidgets('saving keeps the scanned photo with the new item', (
+    tester,
+  ) async {
+    final vault = FakeStorageBackend();
+    final capture = FakeCapture(scanOutcome: Captured(photoPaper()));
+    await pumpApp(tester, vault, capture: capture);
+    await openAddMenu(tester);
+    await tester.tap(find.text('Scan a paper'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Type the details'));
+    await tester.pumpAndSettle();
+
+    Finder field(String label) => find.descendant(
+      of: find.byType(ItemEditorScreen),
+      matching: find.widgetWithText(TextField, label),
+    );
+    await tester.enterText(field('Title'), 'LESCO bill');
+    await tester.tap(
+      find
+          .ancestor(of: find.text('Due date'), matching: find.byType(InkWell))
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ItemEditorScreen),
+        matching: find.text('Save'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final papers = await vault.items.papersOf('new-1');
+    expect(papers, hasLength(1));
+    expect(papers.single.format, PaperFormat.jpeg);
+    expect(papers.single.bytes, fakeJpeg);
+
+    await tester.tap(find.text('LESCO bill').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemDetailsScreen), findsOneWidget);
+    expect(find.text('Paper'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Photo of the paper'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PaperPhotoScreen), findsOneWidget);
+  });
+
+  testWidgets('leaving the editor without saving keeps nothing', (
+    tester,
+  ) async {
+    final vault = FakeStorageBackend();
+    final capture = FakeCapture(scanOutcome: Captured(photoPaper()));
+    await pumpApp(tester, vault, capture: capture);
+    await openAddMenu(tester);
+    await tester.tap(find.text('Scan a paper'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Type the details'));
+    await tester.pumpAndSettle();
+
+    // The phone's back gesture; nothing was typed, so nothing is asked.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(ItemEditorScreen), findsNothing);
+    expect(await vault.items.readAll(), isEmpty);
   });
 
   testWidgets('a PDF shows its page count', (tester) async {
