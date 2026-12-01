@@ -118,6 +118,30 @@ jobs:
         with:
           path: build/web
 
+  # The reading server (M3). Its tests use a fake Anthropic API, so they run
+  # offline and need no key.
+  server:
+    name: Reading server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.13.7
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed lib bin test
+      - run: dart analyze --fatal-infos
+      - run: dart test
+      - run: docker build -t yaadi-reader .
+
   # The phone build: Gradle, the manifest, desugaring and the SQLCipher
   # libraries for every Android ABI. The APK is signed with the debug key,
   # so it is a test build for the maker's own phones, never a release.

@@ -8,6 +8,8 @@ analyzer:
     - android/**
     - ios/**
     - web/**
+    # Its own package, analyzed by the server CI job.
+    - server/**
 
 linter:
   rules:
