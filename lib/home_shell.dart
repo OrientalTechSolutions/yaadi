@@ -3,10 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/time/clock.dart';
 import 'features/demo/application/demo_providers.dart';
+import 'features/capture/presentation/capture_flow.dart';
+import 'features/capture/presentation/share_intake.dart';
 import 'features/demo/presentation/demo_badge.dart';
 import 'features/items/application/item_filter.dart';
 import 'features/items/application/items_providers.dart';
-import 'features/items/presentation/item_routes.dart';
 import 'features/items/presentation/items_screen.dart';
 import 'features/reminders/presentation/reminder_sync.dart';
 import 'features/search/application/search_providers.dart';
@@ -79,8 +80,9 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      ReminderSync(onShowToday: _showToday, child: _shell(context));
+  Widget build(BuildContext context) => ShareIntake(
+    child: ReminderSync(onShowToday: _showToday, child: _shell(context)),
+  );
 
   Widget _shell(BuildContext context) {
     ref
@@ -134,12 +136,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         ? FloatingActionButton(
             heroTag: null,
             tooltip: l10n.addItem,
-            onPressed: () => openItemEditor(context),
+            onPressed: () => openAdd(context, ref),
             child: const Icon(Icons.add),
           )
         : FloatingActionButton.extended(
             heroTag: null,
-            onPressed: () => openItemEditor(context),
+            onPressed: () => openAdd(context, ref),
             icon: const Icon(Icons.add),
             label: Text(l10n.addItem),
           );
@@ -171,7 +173,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                       FloatingActionButton(
                         heroTag: null,
                         tooltip: l10n.addItem,
-                        onPressed: () => openItemEditor(context),
+                        onPressed: () => openAdd(context, ref),
                         child: const Icon(Icons.add),
                       ),
                     ],

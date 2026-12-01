@@ -6,6 +6,8 @@ import 'package:yaadi/core/app_info.dart';
 import 'package:yaadi/core/ids.dart';
 import 'package:yaadi/core/time/clock.dart';
 import 'package:yaadi/core/time/time_format.dart';
+import 'package:yaadi/features/capture/application/capture_providers.dart';
+import 'package:yaadi/features/capture/data/capture_gateway.dart';
 import 'package:yaadi/features/demo/data/demo_seed.dart';
 import 'package:yaadi/features/demo/domain/demo_household.dart';
 import 'package:yaadi/features/reminders/application/reminder_providers.dart';
@@ -30,6 +32,7 @@ Future<void> pumpApp(
   DateTime? now,
   List<Uri>? openedLinks,
   ReminderGateway? reminders,
+  CaptureGateway? capture,
 }) async {
   tester.view
     ..physicalSize = size
@@ -48,6 +51,7 @@ Future<void> pumpApp(
         }),
         if (reminders != null)
           reminderGatewayProvider.overrideWithValue(reminders),
+        if (capture != null) captureGatewayProvider.overrideWithValue(capture),
       ],
       child: const YaadiApp(),
     ),

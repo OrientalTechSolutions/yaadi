@@ -1438,4 +1438,53 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notifyItemGone => 'اس یاد دہانی کی چیز حذف ہو چکی ہے۔';
+
+  @override
+  String get captureScan => 'کاغذ اسکین کریں';
+
+  @override
+  String get captureScanHint => 'کیمرے سے، یا گیلری کی تصویر سے';
+
+  @override
+  String get capturePdf => 'پی ڈی ایف منتخب کریں';
+
+  @override
+  String get capturePdfHint => 'ای بل یا محفوظ کی ہوئی دستاویز';
+
+  @override
+  String get captureTypeIn => 'خود لکھیں';
+
+  @override
+  String get capturePreviewTitle => 'کاغذ دیکھ لیں';
+
+  @override
+  String get capturePhotoLabel => 'کاغذ کی تصویر';
+
+  @override
+  String capturePdfPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحات کی پی ڈی ایف',
+      one: '1 صفحے کی پی ڈی ایف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureTypeDetails => 'تفصیل خود لکھیں';
+
+  @override
+  String get captureProblemUnavailable =>
+      'اسکینر نہیں کھل سکا۔ گوگل پلے سروسز اپ ڈیٹ کریں، یا تفصیل خود لکھیں۔';
+
+  @override
+  String get captureProblemTooLarge => 'یہ فائل 8 MB سے بڑی ہے۔';
+
+  @override
+  String get captureProblemUnsupported =>
+      'یادی صرف تصویریں اور پی ڈی ایف پڑھ سکتا ہے۔';
+
+  @override
+  String get captureProblemSeveral => 'ایک وقت میں ایک ہی کاغذ شیئر کریں۔';
 }

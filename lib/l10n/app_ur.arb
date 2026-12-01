@@ -343,5 +343,18 @@
   "notifySummaryDoses": "{count, plural, =1{دوا کا 1 وقت} other{دوا کے {count} اوقات}}",
   "notifySnoozeTomorrow": "کل",
   "notifyTaken": "لے لی",
-  "notifyItemGone": "اس یاد دہانی کی چیز حذف ہو چکی ہے۔"
+  "notifyItemGone": "اس یاد دہانی کی چیز حذف ہو چکی ہے۔",
+  "captureScan": "کاغذ اسکین کریں",
+  "captureScanHint": "کیمرے سے، یا گیلری کی تصویر سے",
+  "capturePdf": "پی ڈی ایف منتخب کریں",
+  "capturePdfHint": "ای بل یا محفوظ کی ہوئی دستاویز",
+  "captureTypeIn": "خود لکھیں",
+  "capturePreviewTitle": "کاغذ دیکھ لیں",
+  "capturePhotoLabel": "کاغذ کی تصویر",
+  "capturePdfPages": "{count, plural, =1{1 صفحے کی پی ڈی ایف} other{{count} صفحات کی پی ڈی ایف}}",
+  "captureTypeDetails": "تفصیل خود لکھیں",
+  "captureProblemUnavailable": "اسکینر نہیں کھل سکا۔ گوگل پلے سروسز اپ ڈیٹ کریں، یا تفصیل خود لکھیں۔",
+  "captureProblemTooLarge": "یہ فائل 8 MB سے بڑی ہے۔",
+  "captureProblemUnsupported": "یادی صرف تصویریں اور پی ڈی ایف پڑھ سکتا ہے۔",
+  "captureProblemSeveral": "ایک وقت میں ایک ہی کاغذ شیئر کریں۔"
 }

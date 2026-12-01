@@ -6,11 +6,11 @@ import '../../../core/widgets/content_list_view.dart';
 import '../../../core/widgets/heading.dart';
 import '../../../core/widgets/message_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../capture/presentation/capture_flow.dart';
 import '../../demo/application/demo_providers.dart';
 import '../../demo/presentation/demo_badge.dart';
 import '../../demo/presentation/demo_picker.dart';
 import '../../items/application/items_providers.dart';
-import '../../items/presentation/item_routes.dart';
 import '../../reminders/presentation/reminders_prompt.dart';
 import '../application/today_providers.dart';
 import '../domain/today_view.dart';
@@ -141,7 +141,7 @@ class _NothingToday extends ConsumerWidget {
       body: l10n.todayEmptyBody,
       actions: [
         FilledButton.icon(
-          onPressed: () => openItemEditor(context),
+          onPressed: () => openAdd(context, ref),
           icon: const Icon(Icons.add),
           label: Text(l10n.addItem),
         ),

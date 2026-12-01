@@ -2162,6 +2162,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That reminder\'s item has been deleted.'**
   String get notifyItemGone;
+
+  /// Add menu: opens the document scanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a paper'**
+  String get captureScan;
+
+  /// Add menu: subtitle under Scan a paper.
+  ///
+  /// In en, this message translates to:
+  /// **'With the camera, or a photo from the gallery'**
+  String get captureScanHint;
+
+  /// Add menu: opens the file picker for a PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF'**
+  String get capturePdf;
+
+  /// Add menu: subtitle under Choose a PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'An e-bill or a saved document'**
+  String get capturePdfHint;
+
+  /// Add menu: opens the empty item editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it in'**
+  String get captureTypeIn;
+
+  /// Title of the screen showing a scanned, picked or shared paper.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the paper'**
+  String get capturePreviewTitle;
+
+  /// Screen reader label for the scanned photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the paper'**
+  String get capturePhotoLabel;
+
+  /// Shown instead of a preview for a PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1-page PDF} other{{count}-page PDF}}'**
+  String capturePdfPages(int count);
+
+  /// Button on the paper screen: opens the editor to type the item in.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the details'**
+  String get captureTypeDetails;
+
+  /// Shown when the scanner or file picker cannot open.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanner could not start. Update Google Play services, or type it in.'**
+  String get captureProblemUnavailable;
+
+  /// Shown when a paper is too large to read.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is larger than 8 MB.'**
+  String get captureProblemTooLarge;
+
+  /// Shown when a shared or picked file is not a photo or PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Yaadi can read photos and PDFs only.'**
+  String get captureProblemUnsupported;
+
+  /// Shown when several files are shared to Yaadi at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Share one paper at a time.'**
+  String get captureProblemSeveral;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased (Milestone 3, in progress)
+
+### Reading server
+
+- `server/`: a small Dart server that reads one photo or PDF into a card with Claude, each value with the words on the paper it came from. It stores nothing and logs no content. Grown from the flutter-ai-chat-starter proxy; CI tests it against a fake Anthropic API.
+
+### Capture (Android, behind `--dart-define=YAADI_CAPTURE=true` until reading is wired in)
+
+- Add offers Scan a paper (Google's document scanner, camera or gallery, up to four pages), Choose a PDF, or Type it in.
+- "Share to Yaadi" for one photo or PDF from WhatsApp, the gallery or Files.
+- Photos are scaled to 2576 px on the long edge and re-encoded without EXIF, so no location or camera details go anywhere. Every copy a scanner, picker or share leaves in the cache is deleted once read; nothing is saved to the gallery.
+
 ## Unreleased (Milestone 2)
 
 ### Reminders

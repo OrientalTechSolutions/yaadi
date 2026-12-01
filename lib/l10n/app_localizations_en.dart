@@ -1437,6 +1437,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifyItemGone => 'That reminder\'s item has been deleted.';
+
+  @override
+  String get captureScan => 'Scan a paper';
+
+  @override
+  String get captureScanHint => 'With the camera, or a photo from the gallery';
+
+  @override
+  String get capturePdf => 'Choose a PDF';
+
+  @override
+  String get capturePdfHint => 'An e-bill or a saved document';
+
+  @override
+  String get captureTypeIn => 'Type it in';
+
+  @override
+  String get capturePreviewTitle => 'Check the paper';
+
+  @override
+  String get capturePhotoLabel => 'Photo of the paper';
+
+  @override
+  String capturePdfPages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-page PDF',
+      one: '1-page PDF',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureTypeDetails => 'Type the details';
+
+  @override
+  String get captureProblemUnavailable =>
+      'The scanner could not start. Update Google Play services, or type it in.';
+
+  @override
+  String get captureProblemTooLarge => 'This file is larger than 8 MB.';
+
+  @override
+  String get captureProblemUnsupported =>
+      'Yaadi can read photos and PDFs only.';
+
+  @override
+  String get captureProblemSeveral => 'Share one paper at a time.';
 }
 
 /// The translations for English, as used in the United Kingdom (`en_GB`).

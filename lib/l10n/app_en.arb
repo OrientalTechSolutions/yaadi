@@ -1969,5 +1969,62 @@
   "notifyItemGone": "That reminder's item has been deleted.",
   "@notifyItemGone": {
     "description": "Shown when a tapped reminder's item no longer exists."
+  },
+  "captureScan": "Scan a paper",
+  "@captureScan": {
+    "description": "Add menu: opens the document scanner."
+  },
+  "captureScanHint": "With the camera, or a photo from the gallery",
+  "@captureScanHint": {
+    "description": "Add menu: subtitle under Scan a paper."
+  },
+  "capturePdf": "Choose a PDF",
+  "@capturePdf": {
+    "description": "Add menu: opens the file picker for a PDF."
+  },
+  "capturePdfHint": "An e-bill or a saved document",
+  "@capturePdfHint": {
+    "description": "Add menu: subtitle under Choose a PDF."
+  },
+  "captureTypeIn": "Type it in",
+  "@captureTypeIn": {
+    "description": "Add menu: opens the empty item editor."
+  },
+  "capturePreviewTitle": "Check the paper",
+  "@capturePreviewTitle": {
+    "description": "Title of the screen showing a scanned, picked or shared paper."
+  },
+  "capturePhotoLabel": "Photo of the paper",
+  "@capturePhotoLabel": {
+    "description": "Screen reader label for the scanned photo."
+  },
+  "capturePdfPages": "{count, plural, =1{1-page PDF} other{{count}-page PDF}}",
+  "@capturePdfPages": {
+    "description": "Shown instead of a preview for a PDF.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "captureTypeDetails": "Type the details",
+  "@captureTypeDetails": {
+    "description": "Button on the paper screen: opens the editor to type the item in."
+  },
+  "captureProblemUnavailable": "The scanner could not start. Update Google Play services, or type it in.",
+  "@captureProblemUnavailable": {
+    "description": "Shown when the scanner or file picker cannot open."
+  },
+  "captureProblemTooLarge": "This file is larger than 8 MB.",
+  "@captureProblemTooLarge": {
+    "description": "Shown when a paper is too large to read."
+  },
+  "captureProblemUnsupported": "Yaadi can read photos and PDFs only.",
+  "@captureProblemUnsupported": {
+    "description": "Shown when a shared or picked file is not a photo or PDF."
+  },
+  "captureProblemSeveral": "Share one paper at a time.",
+  "@captureProblemSeveral": {
+    "description": "Shown when several files are shared to Yaadi at once."
   }
 }
