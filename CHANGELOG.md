@@ -16,6 +16,10 @@
 - Builds name their reading server with `--dart-define=YAADI_READER_URL=…`; without one, papers are scanned and kept and the details are typed.
 - Photos are scaled to 2576 px on the long edge and re-encoded without EXIF, so no location or camera details go anywhere. Every copy a scanner, picker or share leaves in the cache is deleted once read; nothing is saved to the gallery.
 
+### Android
+
+- `flutter_local_notifications` 23.0.4. The app now compiles against API 37 with Android Gradle Plugin 9.1.1, which version 23 needs; the target SDK is unchanged. This also removes the workaround that compiled `receive_sharing_intent` against API 36.
+
 ### Vault
 
 - SQLCipher 4.20.0 on SQLite 3.54.1, from the `sqlite3` 3.9.2 release (was 4.19.0 on 3.53.4). The encryption tests and the schema v1 fixture pass on it, and the bundled licence names the new version.
