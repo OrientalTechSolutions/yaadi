@@ -21,6 +21,7 @@ abstract final class SettingKeys {
   static const summaryMinute = 'summary_minute';
   static const reminderTitles = 'reminder_titles';
   static const reminderPromptHidden = 'reminder_prompt_hidden';
+  static const readingAgreed = 'reading_agreed';
 }
 
 /// The user's preferences.
@@ -33,6 +34,7 @@ final class AppSettings {
     this.defaultCurrency = 'PKR',
     this.demoHousehold,
     this.reminders = const ReminderPrefs(),
+    this.readingAgreed = false,
   });
 
   /// Reads what the store holds. Unknown or damaged values fall back to the
@@ -62,6 +64,7 @@ final class AppSettings {
         showTitles: entries[SettingKeys.reminderTitles] == 'true',
         promptHidden: entries[SettingKeys.reminderPromptHidden] == 'true',
       ),
+      readingAgreed: entries[SettingKeys.readingAgreed] == 'true',
     );
   }
 
@@ -82,6 +85,10 @@ final class AppSettings {
   /// phone allows Yaadi's notifications.
   final ReminderPrefs reminders;
 
+  /// Whether the user agreed to papers being sent to the reading server and
+  /// Anthropic. Off until they agree to it the first time they read one.
+  final bool readingAgreed;
+
   /// The currency new amounts start in, and whose billers search knows.
   String get householdCurrency => demoHousehold?.currency ?? defaultCurrency;
 
@@ -92,6 +99,7 @@ final class AppSettings {
     String? defaultCurrency,
     Object? demoHousehold = _keep,
     ReminderPrefs? reminders,
+    bool? readingAgreed,
   }) => AppSettings(
     language: identical(language, _keep)
         ? this.language
@@ -103,6 +111,7 @@ final class AppSettings {
         ? this.demoHousehold
         : demoHousehold as DemoHousehold?,
     reminders: reminders ?? this.reminders,
+    readingAgreed: readingAgreed ?? this.readingAgreed,
   );
 
   @override
@@ -113,7 +122,8 @@ final class AppSettings {
       other.largeText == largeText &&
       other.defaultCurrency == defaultCurrency &&
       other.demoHousehold == demoHousehold &&
-      other.reminders == reminders;
+      other.reminders == reminders &&
+      other.readingAgreed == readingAgreed;
 
   @override
   int get hashCode => Object.hash(
@@ -123,6 +133,7 @@ final class AppSettings {
     defaultCurrency,
     demoHousehold,
     reminders,
+    readingAgreed,
   );
 
   @override
@@ -130,7 +141,7 @@ final class AppSettings {
       'AppSettings(language: ${language?.name ?? 'device'}, '
       'theme: ${theme.name}, largeText: $largeText, '
       'currency: $defaultCurrency, demo: ${demoHousehold?.name ?? 'none'}, '
-      '$reminders)';
+      '$reminders, readingAgreed: $readingAgreed)';
 }
 
 const Object _keep = Object();

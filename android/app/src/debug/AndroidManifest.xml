@@ -4,4 +4,8 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds may read papers with a reading server on this Wi-Fi
+         over plain http (YAADI_READER_URL=http://192.168.x.x:8080/). Release
+         builds only reach https. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:yaadi/core/time/local_date.dart';
 import 'package:yaadi/features/capture/data/capture_gateway.dart';
+import 'package:yaadi/features/capture/data/paper_reader.dart';
 import 'package:yaadi/features/capture/domain/captured_paper.dart';
+import 'package:yaadi/features/capture/domain/paper_reading.dart';
 
 /// A real 2 by 2 JPEG: widget tests do decode images.
 final fakeJpeg = base64.decode(
@@ -61,4 +64,59 @@ class FakeCapture implements CaptureGateway {
 
   @override
   Stream<CaptureOutcome> get shares => _shares.stream;
+}
+
+/// The README's LESCO bill, as the reading server sends it.
+const lescoCard = {
+  'readable': true,
+  'kind': 'bill',
+  'category': 'electricity',
+  'fields': {
+    'title': {
+      'value': 'LESCO electricity bill',
+      'source': 'LESCO',
+      'confident': true,
+    },
+    'amountMinor': {
+      'value': 845000,
+      'source': 'Payable within due date 8,450',
+      'confident': true,
+    },
+    'currency': {'value': 'PKR', 'source': 'Rs.', 'confident': true},
+    'dueOn': {
+      'value': '2026-11-10',
+      'source': 'Due Date 10-NOV-26',
+      'confident': false,
+    },
+    'reference': {
+      'value': '04 11135 1234567 U',
+      'source': 'REFERENCE NO 04 11135 1234567 U',
+      'confident': true,
+    },
+  },
+};
+
+/// Answers every read with [outcome], counting reads, or waits for
+/// [pending] when it is set.
+class FakeReader implements PaperReader {
+  FakeReader([this.outcome]);
+
+  ReadOutcome? outcome;
+  Completer<ReadOutcome>? pending;
+  final requests =
+      <({CapturedPaper paper, LocalDate today, String language})>[];
+
+  @override
+  Future<ReadOutcome> read(
+    CapturedPaper paper, {
+    required LocalDate today,
+    required String language,
+  }) {
+    requests.add((paper: paper, today: today, language: language));
+    final pending = this.pending;
+    if (pending != null) return pending.future;
+    return Future.value(
+      outcome ?? PaperRead(PaperReading.fromJson(lescoCard)!),
+    );
+  }
 }

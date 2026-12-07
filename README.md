@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/OrientalTechSolutions/yaadi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OrientalTechSolutions/yaadi/actions/workflows/ci.yml)
 
-Yaadi is for the person who handles a family's bills, notices and medicines. It turns each paper into a reminder they can read in their own language, so they can act on time, every day. Pakistan first (Urdu, Roman Urdu and English), and English-speaking homes in the UK and US. It works offline.
+Yaadi is for the person who handles a family's bills, notices and medicines. It turns each paper into a reminder they can read in their own language, so they can act on time, every day. Pakistan first (Urdu, Roman Urdu and English), and English-speaking homes in the UK and US. It works offline; only reading a paper goes online, and only when you ask.
 
 This is Milestone 1 (version 0.1.0): the app, an encrypted SQLCipher vault (encryption at rest is tested on every CI run, and on-device checks come in M2; see Privacy), the Today screen, offline search in three ways of writing, and a web demo with two made-up households. In this milestone you type items in; reading a paper from the camera, a PDF or the share button comes in M3. Nothing is in an app store yet.
 
@@ -60,11 +60,11 @@ This is Milestone 1 (version 0.1.0): the app, an encrypted SQLCipher vault (encr
 
 ## Privacy
 
-Encryption at rest is tested with SQLCipher 4.19.0 on every CI run on Linux and on the Windows test VM, from the same sqlite3 release the Android and iPhone builds bundle. The phone builds themselves, with Android Keystore, the iOS Keychain and the backup rules, are checked on devices in M2.
+Encryption at rest is tested with SQLCipher 4.20.0 on every CI run on Linux and on the Windows test VM, from the same sqlite3 release the Android and iPhone builds bundle. The phone builds themselves, with Android Keystore, the iOS Keychain and the backup rules, are checked on devices in M2.
 
 When phone builds ship (M2), this is the statement they will carry:
 
-> On Android and iPhone, Yaadi keeps your items in an encrypted database on the phone (SQLCipher, AES-256). The key is created on the phone, protected by Android Keystore or stored in the iOS Keychain, and never leaves it. This version makes no network requests and has no analytics or crash reporting. Encryption protects a copy of the database file on its own. It does not protect against someone who can unlock your phone and open Yaadi, a rooted or jailbroken phone, or malware. On a shared phone, the main protection is that the Reference field is hidden until you tap Show. There is no backup yet: if you lose or reset your phone, your Yaadi data cannot be recovered.
+> On Android and iPhone, Yaadi keeps your items in an encrypted database on the phone (SQLCipher, AES-256). The key is created on the phone, protected by Android Keystore or stored in the iOS Keychain, and never leaves it. Yaadi goes online only when you tap Read it for me on a paper: the photo or PDF goes to Yaadi's reading server, which keeps nothing, and to Anthropic, whose Claude reads it. Anthropic deletes it within 30 days, keeps it longer only if it is flagged for breaking Anthropic's usage policy, and does not train its models on it. Yaadi has no analytics or crash reporting. Encryption protects a copy of the database file on its own. It does not protect against someone who can unlock your phone and open Yaadi, a rooted or jailbroken phone, or malware. On a shared phone, the main protection is that the Reference field is hidden until you tap Show. There is no backup yet: if you lose or reset your phone, your Yaadi data cannot be recovered.
 
 The web demo shows this notice. CI publishes it to GitHub Pages from every passing run on main:
 

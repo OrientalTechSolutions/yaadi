@@ -8,7 +8,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart';
 import 'package:yaadi/core/platform/backup_exclusion.dart';
+import 'package:yaadi/features/capture/domain/captured_paper.dart';
 import 'package:yaadi/features/items/data/drift_item_repository.dart';
+import 'package:yaadi/features/items/data/item_repository.dart';
+import 'package:yaadi/features/items/domain/item_paper.dart';
 import 'package:yaadi/features/settings/data/settings_repository.dart';
 import 'package:yaadi/vault/open_vault_native.dart';
 import 'package:yaadi/vault/vault_database.dart';
@@ -20,6 +23,7 @@ import 'package:yaadi/vault/vault_opener.dart';
 
 import '../fixtures/vault_fixture.dart';
 import '../support/fake_key_store.dart';
+import '../support/items.dart';
 
 /// Encryption at rest, on the SQLCipher build the sqlite3 hook fetches for
 /// tests and phones alike (ARCHITECTURE.md section 5.1). Nothing here skips:
@@ -91,6 +95,34 @@ void main() {
       for (final text in ['SQLite format 3', 'visible?', 'CREATE TABLE', key]) {
         expect(_contains(files.database, text), isFalse, reason: text);
       }
+    });
+
+    test('a paper kept with an item is ciphertext too', () async {
+      const marker = 'PAPER-TEXT-ACCOUNT-0123456789';
+      final bytes = Uint8List.fromList([
+        0xff, 0xd8, 0xff, // JPEG start
+        for (var i = 0; i < 200; i++) ...marker.codeUnits,
+      ]);
+      final db = open('22' * 32);
+      final items = DriftItemRepository(db);
+      await items.create(
+        bill(),
+        papers: [
+          ItemPaper(
+            id: 'paper-1',
+            itemId: 'bill-1',
+            format: PaperFormat.jpeg,
+            bytes: bytes,
+            addedAt: DateTime.utc(2026, 12, 1),
+          ),
+        ],
+      );
+      expect((await items.papersOf('bill-1')).single.bytes, bytes);
+
+      final wal = File('${files.database.path}-wal');
+      expect(_contains(wal, marker), isFalse);
+      await db.close();
+      expect(_contains(files.database, marker), isFalse);
     });
 
     test('without the key the file is not a database', () async {
@@ -183,8 +215,10 @@ void main() {
         final version = await db
             .customSelect('PRAGMA user_version')
             .getSingle();
-        expect(version.data.values.single, vaultFixtureSchemaVersion);
+        // Opening upgraded the older fixture to the current schema in place.
+        expect(version.data.values.single, db.schemaVersion);
         final items = DriftItemRepository(db);
+        expect(await items.papersOf(vaultFixtureBill.id), isEmpty);
         expect(await items.readAll(), unorderedEquals(vaultFixtureItems));
         expect(await items.completionsOf(vaultFixtureBill.id), [
           vaultFixtureBillPayment,

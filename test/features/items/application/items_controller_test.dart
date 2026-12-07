@@ -9,6 +9,7 @@ import 'package:yaadi/features/items/data/memory_item_repository.dart';
 import 'package:yaadi/features/items/domain/completion.dart';
 import 'package:yaadi/features/items/domain/item.dart';
 import 'package:yaadi/features/items/domain/item_change.dart';
+import 'package:yaadi/features/items/domain/item_paper.dart';
 
 import '../../../support/items.dart';
 
@@ -25,6 +26,9 @@ final class _FailingRepository implements ItemRepository {
 
   @override
   Future<List<Completion>> completionsOf(String itemId) async => const [];
+
+  @override
+  Future<List<ItemPaper>> papersOf(String itemId) async => const [];
 
   @override
   Stream<List<Completion>> watchCompletionsOn(LocalDate day) =>

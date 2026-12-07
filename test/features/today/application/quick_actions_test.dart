@@ -11,6 +11,7 @@ import 'package:yaadi/features/items/domain/completion.dart';
 import 'package:yaadi/features/items/domain/item.dart';
 import 'package:yaadi/features/items/domain/item_category.dart';
 import 'package:yaadi/features/items/domain/item_change.dart';
+import 'package:yaadi/features/items/domain/item_paper.dart';
 import 'package:yaadi/features/items/domain/item_kind.dart';
 import 'package:yaadi/features/items/domain/item_status.dart';
 import 'package:yaadi/features/items/domain/recurrence.dart';
@@ -494,6 +495,9 @@ final class _RacingRepository implements ItemRepository {
   @override
   Future<List<Completion>> completionsOf(String itemId) =>
       _inner.completionsOf(itemId);
+
+  @override
+  Future<List<ItemPaper>> papersOf(String itemId) => _inner.papersOf(itemId);
 
   @override
   Stream<List<Completion>> watchCompletionsOn(LocalDate day) =>

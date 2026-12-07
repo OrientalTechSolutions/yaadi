@@ -6,11 +6,19 @@
 
 - `server/`: a small Dart server that reads one photo or PDF into a card with Claude, each value with the words on the paper it came from. It stores nothing and logs no content. Grown from the flutter-ai-chat-starter proxy; CI tests it against a fake Anthropic API.
 
-### Capture (Android, behind `--dart-define=YAADI_CAPTURE=true` until reading is wired in)
+### Capture (Android)
 
 - Add offers Scan a paper (Google's document scanner, camera or gallery, up to four pages), Choose a PDF, or Type it in.
 - "Share to Yaadi" for one photo or PDF from WhatsApp, the gallery or Files.
+- Saving the item keeps the paper with it, inside the encrypted vault (schema v2), and the item's page shows it; a photo opens full screen with pinch to zoom. Deleting the item deletes its papers, and Undo brings them back.
+- Read it for me sends the paper to the reading server and opens the editor filled in, under a card that shows the words on the paper each value came from and marks the ones to check. A medicine gets only its name; times are always typed. Nothing is saved until Save.
+- Before the first read, Yaadi asks, saying where the paper goes, that our server keeps nothing, and that Anthropic deletes it within 30 days (longer only if flagged under its usage policy) and does not train on it. Settings has the same switch, "Read papers with Claude".
+- Builds name their reading server with `--dart-define=YAADI_READER_URL=…`; without one, papers are scanned and kept and the details are typed.
 - Photos are scaled to 2576 px on the long edge and re-encoded without EXIF, so no location or camera details go anywhere. Every copy a scanner, picker or share leaves in the cache is deleted once read; nothing is saved to the gallery.
+
+### Vault
+
+- SQLCipher 4.20.0 on SQLite 3.54.1, from the `sqlite3` 3.9.2 release (was 4.19.0 on 3.53.4). The encryption tests and the schema v1 fixture pass on it, and the bundled licence names the new version.
 
 ## Unreleased (Milestone 2)
 

@@ -4,6 +4,7 @@ import '../../../core/time/local_date.dart';
 import '../domain/completion.dart';
 import '../domain/item.dart';
 import '../domain/item_change.dart';
+import '../domain/item_paper.dart';
 import 'item_repository.dart';
 
 /// Called after every successful write with the full contents.
@@ -16,7 +17,8 @@ typedef MemoryItemsListener = void Function(
 /// contents are saved to the browser session after each write.
 ///
 /// Follows the same contract as the vault, including revision checks and
-/// one completion per occurrence.
+/// one completion per occurrence. Papers stay in memory only and never
+/// reach [onChanged]: the web demo cannot capture any.
 final class MemoryItemRepository implements ItemRepository {
   MemoryItemRepository({
     Iterable<Item> items = const [],
@@ -35,6 +37,7 @@ final class MemoryItemRepository implements ItemRepository {
 
   final _items = <String, Item>{};
   final _completions = <String, Completion>{};
+  final _papers = <String, ItemPaper>{};
   final _changes = StreamController<void>.broadcast();
 
   @override
@@ -49,6 +52,9 @@ final class MemoryItemRepository implements ItemRepository {
   @override
   Future<List<Completion>> completionsOf(String itemId) async =>
       _completionsOf(itemId);
+
+  @override
+  Future<List<ItemPaper>> papersOf(String itemId) async => _papersOf(itemId);
 
   @override
   Stream<List<Completion>> watchCompletionsOn(LocalDate day) => _watch(
@@ -78,9 +84,13 @@ final class MemoryItemRepository implements ItemRepository {
     final after = change.after;
     if (after == null) {
       final removed = _completionsOf(change.itemId);
+      final removedPapers = _papersOf(change.itemId);
       _items.remove(change.itemId);
       for (final completion in removed) {
         _completions.remove(completion.id);
+      }
+      for (final paper in removedPapers) {
+        _papers.remove(paper.id);
       }
       return Written(
         UndoSnapshot(
@@ -89,6 +99,7 @@ final class MemoryItemRepository implements ItemRepository {
           before: current,
           writtenRevision: null,
           removed: removed,
+          removedPapers: removedPapers,
         ),
       );
     }
@@ -118,6 +129,10 @@ final class MemoryItemRepository implements ItemRepository {
       }
     }
 
+    for (final paper in change.addPapers) {
+      if (_papers.containsKey(paper.id)) return const Stale();
+    }
+
     final revision = nextRevision(change);
     _items[change.itemId] = after.copyWith(revision: revision);
     for (final id in removedIds) {
@@ -125,6 +140,9 @@ final class MemoryItemRepository implements ItemRepository {
     }
     for (final completion in change.addCompletions) {
       _completions[completion.id] = completion;
+    }
+    for (final paper in change.addPapers) {
+      _papers[paper.id] = paper;
     }
     return Written(
       UndoSnapshot(
@@ -144,6 +162,11 @@ final class MemoryItemRepository implements ItemRepository {
     for (final completion in _completions.values)
       if (completion.itemId == itemId) completion,
   ]..sort(compareCompletions);
+
+  List<ItemPaper> _papersOf(String itemId) => [
+    for (final paper in _papers.values)
+      if (paper.itemId == itemId) paper,
+  ]..sort(compareItemPapers);
 
   /// Emits [read] on listen and after every write, like a Drift query.
   Stream<T> _watch<T>(T Function() read) {

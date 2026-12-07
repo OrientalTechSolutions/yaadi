@@ -1,6 +1,6 @@
-SQLCipher Community Edition 4.19.0 (https://www.zetetic.net/sqlcipher/),
+SQLCipher Community Edition 4.20.0 (https://www.zetetic.net/sqlcipher/),
 bundled through the prebuilt library of the sqlite3 Dart package
-(https://github.com/simolus3/sqlite3.dart, release sqlite3-3.8.0).
+(https://github.com/simolus3/sqlite3.dart, release sqlite3-3.9.2).
 
 Copyright (c) 2025, ZETETIC LLC
 All rights reserved.

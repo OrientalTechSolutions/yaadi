@@ -1,10 +1,14 @@
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yaadi/features/capture/domain/captured_paper.dart';
 import 'package:yaadi/core/money/money.dart';
 import 'package:yaadi/core/time/local_date.dart';
 import 'package:yaadi/features/items/data/item_repository.dart';
 import 'package:yaadi/features/items/domain/completion.dart';
 import 'package:yaadi/features/items/domain/item.dart';
 import 'package:yaadi/features/items/domain/item_change.dart';
+import 'package:yaadi/features/items/domain/item_paper.dart';
 import 'package:yaadi/features/items/domain/item_status.dart';
 import 'package:yaadi/features/items/domain/recurrence.dart';
 
@@ -423,5 +427,140 @@ void runItemRepositoryContract(
       await write(repository.undo(created));
       expect(await repository.find('bill-1'), isNull);
     });
+  });
+
+  group('papers', () {
+    ItemPaper paper(
+      String id, {
+      String itemId = 'bill-1',
+      PaperFormat format = PaperFormat.jpeg,
+      int pages = 1,
+      List<int> bytes = const [0xff, 0xd8, 0xff, 0x00, 0xd9],
+      int minute = 0,
+    }) => ItemPaper(
+      id: id,
+      itemId: itemId,
+      format: format,
+      bytes: Uint8List.fromList(bytes),
+      pageCount: pages,
+      addedAt: DateTime.utc(2026, 12, 1, 9, minute),
+    );
+
+    void expectSame(List<ItemPaper> actual, List<ItemPaper> expected) {
+      expect(actual.map((p) => p.id), expected.map((p) => p.id));
+      for (final (index, stored) in actual.indexed) {
+        final original = expected[index];
+        expect(stored.itemId, original.itemId);
+        expect(stored.format, original.format);
+        expect(stored.pageCount, original.pageCount);
+        expect(stored.bytes, original.bytes);
+        expect(stored.addedAt, original.addedAt);
+      }
+    }
+
+    test('a new item keeps its papers byte for byte, oldest first', () async {
+      final photo = paper('paper-b', minute: 5);
+      final pdf = paper(
+        'paper-a',
+        format: PaperFormat.pdf,
+        pages: 3,
+        bytes: '%PDF-1.7'.codeUnits,
+        minute: 9,
+      );
+      await write(repository.create(bill(), papers: [pdf, photo]));
+
+      expectSame(await repository.papersOf('bill-1'), [photo, pdf]);
+      expect(await repository.papersOf('someone-else'), isEmpty);
+    });
+
+    test('an item added without papers has none', () async {
+      await write(repository.create(bill()));
+      expect(await repository.papersOf('bill-1'), isEmpty);
+    });
+
+    test('edits and Paid leave the papers alone', () async {
+      final photo = paper('paper-1');
+      await write(repository.create(bill(), papers: [photo]));
+      await write(repository.update(bill().copyWith(title: 'Edited')));
+      await write(
+        repository.apply(
+          ItemChange.update(
+            paid(bill().copyWith(revision: 2, title: 'Edited')),
+            addCompletions: [completed('bill-1', id: 'pay-1')],
+          ),
+        ),
+      );
+      expectSame(await repository.papersOf('bill-1'), [photo]);
+    });
+
+    test('delete removes the papers and undo brings them back', () async {
+      final photo = paper('paper-1');
+      await write(repository.create(bill(), papers: [photo]));
+
+      final deleted = await write(repository.delete(bill()));
+      expect(await repository.papersOf('bill-1'), isEmpty);
+      expect(deleted.removedPapers.map((p) => p.id), ['paper-1']);
+
+      await write(repository.undo(deleted));
+      expectSame(await repository.papersOf('bill-1'), [photo]);
+    });
+
+    test('undo of a create removes its papers', () async {
+      final created = await write(
+        repository.create(bill(), papers: [paper('paper-1')]),
+      );
+      await write(repository.undo(created));
+      expect(await repository.papersOf('bill-1'), isEmpty);
+    });
+
+    test('a paper id already kept is stale and writes nothing', () async {
+      await write(repository.create(bill(), papers: [paper('paper-1')]));
+      final other = bill(id: 'bill-2');
+      final result = await repository.create(
+        other,
+        papers: [paper('paper-1', itemId: 'bill-2')],
+      );
+      expect(result, isA<Stale>());
+      expect(await repository.find('bill-2'), isNull);
+    });
+
+    test(
+      'papers are refused on an update, for another item or empty',
+      () async {
+        await write(repository.create(bill()));
+        await expectLater(
+          repository.apply(
+            ItemChange(
+              itemId: 'bill-1',
+              expectedRevision: 1,
+              after: bill(),
+              addPapers: [paper('paper-1')],
+            ),
+          ),
+          throwsArgumentError,
+        );
+        final other = bill(id: 'bill-2');
+        await expectLater(
+          repository.create(other, papers: [paper('paper-2')]),
+          throwsArgumentError,
+        );
+        await expectLater(
+          repository.create(
+            other,
+            papers: [paper('paper-3', itemId: 'bill-2', bytes: const [])],
+          ),
+          throwsArgumentError,
+        );
+        await expectLater(
+          repository.create(
+            other,
+            papers: [paper('paper-4', itemId: 'bill-2', pages: 0)],
+          ),
+          throwsArgumentError,
+        );
+        expect(await repository.find('bill-2'), isNull);
+        expect(await repository.papersOf('bill-1'), isEmpty);
+      },
+    );
   });
 }
