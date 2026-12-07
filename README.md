@@ -60,7 +60,7 @@ This is Milestone 1 (version 0.1.0): the app, an encrypted SQLCipher vault (encr
 
 ## Privacy
 
-Encryption at rest is tested with SQLCipher 4.19.0 on every CI run on Linux and on the Windows test VM, from the same sqlite3 release the Android and iPhone builds bundle. The phone builds themselves, with Android Keystore, the iOS Keychain and the backup rules, are checked on devices in M2.
+Encryption at rest is tested with SQLCipher 4.20.0 on every CI run on Linux and on the Windows test VM, from the same sqlite3 release the Android and iPhone builds bundle. The phone builds themselves, with Android Keystore, the iOS Keychain and the backup rules, are checked on devices in M2.
 
 When phone builds ship (M2), this is the statement they will carry:
 

@@ -23,7 +23,7 @@ Versions and APIs were checked on Flutter 3.47.8 and Dart 3.13.7 by running them
 | --- | --- | --- |
 | State | `flutter_riverpod` 3.4.3 | Hand-written providers, as in the starter |
 | Database | `drift` 2.35, `drift_flutter` 0.3.1 | Background isolate and a `setup` hook for the key. `shareAcrossIsolates` stays off: it cannot reach the separate engines of M2's background callbacks |
-| SQLite / SQLCipher | `sqlite3` 3.8.0 | Its build hook supplies SQLCipher 4.19.0 (SQLite 3.53.4) to tests and phones (section 5.1) |
+| SQLite / SQLCipher | `sqlite3` 3.9.2 | Its build hook supplies SQLCipher 4.20.0 (SQLite 3.54.1) to tests and phones (section 5.1) |
 | Keys | `flutter_secure_storage` 11.2.0, `crypto` | Keystore and Keychain; HKDF-SHA256 in about 20 lines, tested against RFC 5869 |
 | Text and l10n | `characters`, `flutter_localizations`, `intl` 0.20.3 | Grapheme-safe highlights; gen-l10n with ARB files |
 | IDs | `uuid` 4.6.0 | UUIDv7, made offline |
@@ -222,7 +222,7 @@ The README copies these texts word for word.
 
 > On Android and iPhone, Yaadi keeps your items in an encrypted database on the phone (SQLCipher, AES-256). The key is created on the phone, protected by Android Keystore or stored in the iOS Keychain, and never leaves it. Yaadi goes online only when you tap Read it for me on a paper: the photo or PDF goes to Yaadi's reading server, which keeps nothing, and to Anthropic, whose Claude reads it. Anthropic deletes it within 30 days, keeps it longer only if it is flagged for breaking Anthropic's usage policy, and does not train its models on it. Yaadi has no analytics or crash reporting. Encryption protects a copy of the database file on its own. It does not protect against someone who can unlock your phone and open Yaadi, a rooted or jailbroken phone, or malware. On a shared phone, the main protection is that the Reference field is hidden until you tap Show. There is no backup yet: if you lose or reset your phone, your Yaadi data cannot be recovered.
 
-**Status line**, above it: "Encryption at rest is tested with SQLCipher 4.19.0 on every CI run on Linux and on the Windows test VM, from the same sqlite3 release the Android and iPhone builds bundle. The phone builds themselves, with Android Keystore, the iOS Keychain and the backup rules, are checked on devices in M2." (It said "is not tested yet" until the tests moved to SQLCipher, and "on the desktop test runner" until CI first ran.)
+**Status line**, above it: "Encryption at rest is tested with SQLCipher 4.20.0 on every CI run on Linux and on the Windows test VM, from the same sqlite3 release the Android and iPhone builds bundle. The phone builds themselves, with Android Keystore, the iOS Keychain and the backup rules, are checked on devices in M2." (It said "is not tested yet" until the tests moved to SQLCipher, and "on the desktop test runner" until CI first ran.)
 
 **Web demo**, on its first screen, in Settings and behind Details:
 
