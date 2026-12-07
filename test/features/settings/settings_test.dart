@@ -101,6 +101,18 @@ void main() {
       expect(settings, const AppSettings());
     });
 
+    test('reading papers is off until the user agrees', () {
+      expect(const AppSettings().readingAgreed, isFalse);
+      expect(
+        AppSettings.fromEntries(const {'reading_agreed': 'true'}).readingAgreed,
+        isTrue,
+      );
+      expect(
+        AppSettings.fromEntries(const {'reading_agreed': 'yes'}).readingAgreed,
+        isFalse,
+      );
+    });
+
     test('a demo household brings its own currency', () {
       final khan = AppSettings.fromEntries(const {'demo_household': 'khan'});
       expect(khan.demoHousehold, DemoHousehold.khan);

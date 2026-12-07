@@ -9,6 +9,7 @@ import '../../../vault/vault_database.dart';
 import '../domain/completion.dart';
 import '../domain/item.dart';
 import '../domain/item_change.dart';
+import '../domain/item_paper.dart';
 import 'item_repository.dart';
 
 /// Items in the encrypted vault.
@@ -42,6 +43,10 @@ final class DriftItemRepository implements ItemRepository {
   @override
   Future<List<Completion>> completionsOf(String itemId) =>
       _guard(() => _completionsOf(itemId));
+
+  @override
+  Future<List<ItemPaper>> papersOf(String itemId) =>
+      _guard(() => _papersOf(itemId));
 
   @override
   Stream<List<Completion>> watchCompletionsOn(LocalDate day) {
@@ -91,6 +96,8 @@ final class DriftItemRepository implements ItemRepository {
     final after = change.after;
     if (after == null) {
       final removed = await _completionsOf(change.itemId);
+      // Held in memory for Undo; the cascade below deletes the rows.
+      final removedPapers = await _papersOf(change.itemId);
       await (_db.delete(
         _db.items,
       )..where((t) => t.id.equals(change.itemId))).go();
@@ -101,6 +108,7 @@ final class DriftItemRepository implements ItemRepository {
           before: current,
           writtenRevision: null,
           removed: removed,
+          removedPapers: removedPapers,
         ),
       );
     }
@@ -130,6 +138,10 @@ final class DriftItemRepository implements ItemRepository {
           .insert(_toCompletionCompanion(completion));
     }
 
+    for (final paper in change.addPapers) {
+      await _db.into(_db.papers).insert(_toPaperCompanion(paper));
+    }
+
     return Written(
       UndoSnapshot(
         origin: this,
@@ -150,6 +162,12 @@ final class DriftItemRepository implements ItemRepository {
       ..where((c) => c.itemId.equals(itemId));
     final rows = await query.get();
     return rows.map(_toCompletion).toList()..sort(compareCompletions);
+  }
+
+  Future<List<ItemPaper>> _papersOf(String itemId) async {
+    final query = _db.select(_db.papers)..where((p) => p.itemId.equals(itemId));
+    final rows = await query.get();
+    return rows.map(_toPaper).toList()..sort(compareItemPapers);
   }
 
   Future<bool> _occurrenceRecorded(Completion completion) async {
@@ -251,6 +269,24 @@ CompletionsCompanion _toCompletionCompanion(Completion completion) =>
       currency: Value(completion.amount?.currency),
       recordedAt: completion.recordedAt.millisecondsSinceEpoch,
     );
+
+ItemPaper _toPaper(PaperRow row) => ItemPaper(
+  id: row.id,
+  itemId: row.itemId,
+  format: row.format,
+  bytes: row.bytes,
+  pageCount: row.pageCount,
+  addedAt: _instant(row.addedAt),
+);
+
+PapersCompanion _toPaperCompanion(ItemPaper paper) => PapersCompanion.insert(
+  id: paper.id,
+  itemId: paper.itemId,
+  format: paper.format,
+  bytes: paper.bytes,
+  pageCount: paper.pageCount,
+  addedAt: paper.addedAt.millisecondsSinceEpoch,
+);
 
 Money? _money(int? minorUnits, String? currency) =>
     minorUnits == null || currency == null ? null : Money(minorUnits, currency);

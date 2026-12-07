@@ -1631,6 +1631,425 @@ class CompletionsCompanion extends UpdateCompanion<CompletionRow> {
   }
 }
 
+class $PapersTable extends Papers with TableInfo<$PapersTable, PaperRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PapersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES items (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PaperFormat, String> format =
+      GeneratedColumn<String>(
+        'format',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<PaperFormat>($PapersTable.$converterformat);
+  static const VerificationMeta _pageCountMeta = const VerificationMeta(
+    'pageCount',
+  );
+  @override
+  late final GeneratedColumn<int> pageCount = GeneratedColumn<int>(
+    'page_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bytesMeta = const VerificationMeta('bytes');
+  @override
+  late final GeneratedColumn<Uint8List> bytes = GeneratedColumn<Uint8List>(
+    'bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _addedAtMeta = const VerificationMeta(
+    'addedAt',
+  );
+  @override
+  late final GeneratedColumn<int> addedAt = GeneratedColumn<int>(
+    'added_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    itemId,
+    format,
+    pageCount,
+    bytes,
+    addedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'papers';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaperRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('page_count')) {
+      context.handle(
+        _pageCountMeta,
+        pageCount.isAcceptableOrUnknown(data['page_count']!, _pageCountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pageCountMeta);
+    }
+    if (data.containsKey('bytes')) {
+      context.handle(
+        _bytesMeta,
+        bytes.isAcceptableOrUnknown(data['bytes']!, _bytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bytesMeta);
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(
+        _addedAtMeta,
+        addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_addedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PaperRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaperRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      format: $PapersTable.$converterformat.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}format'],
+        )!,
+      ),
+      pageCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}page_count'],
+      )!,
+      bytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}bytes'],
+      )!,
+      addedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}added_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PapersTable createAlias(String alias) {
+    return $PapersTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<PaperFormat, String, String> $converterformat =
+      const EnumNameConverter<PaperFormat>(PaperFormat.values);
+}
+
+class PaperRow extends DataClass implements Insertable<PaperRow> {
+  final String id;
+  final String itemId;
+  final PaperFormat format;
+  final int pageCount;
+  final Uint8List bytes;
+  final int addedAt;
+  const PaperRow({
+    required this.id,
+    required this.itemId,
+    required this.format,
+    required this.pageCount,
+    required this.bytes,
+    required this.addedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['item_id'] = Variable<String>(itemId);
+    {
+      map['format'] = Variable<String>(
+        $PapersTable.$converterformat.toSql(format),
+      );
+    }
+    map['page_count'] = Variable<int>(pageCount);
+    map['bytes'] = Variable<Uint8List>(bytes);
+    map['added_at'] = Variable<int>(addedAt);
+    return map;
+  }
+
+  PapersCompanion toCompanion(bool nullToAbsent) {
+    return PapersCompanion(
+      id: Value(id),
+      itemId: Value(itemId),
+      format: Value(format),
+      pageCount: Value(pageCount),
+      bytes: Value(bytes),
+      addedAt: Value(addedAt),
+    );
+  }
+
+  factory PaperRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PaperRow(
+      id: serializer.fromJson<String>(json['id']),
+      itemId: serializer.fromJson<String>(json['itemId']),
+      format: $PapersTable.$converterformat.fromJson(
+        serializer.fromJson<String>(json['format']),
+      ),
+      pageCount: serializer.fromJson<int>(json['pageCount']),
+      bytes: serializer.fromJson<Uint8List>(json['bytes']),
+      addedAt: serializer.fromJson<int>(json['addedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'itemId': serializer.toJson<String>(itemId),
+      'format': serializer.toJson<String>(
+        $PapersTable.$converterformat.toJson(format),
+      ),
+      'pageCount': serializer.toJson<int>(pageCount),
+      'bytes': serializer.toJson<Uint8List>(bytes),
+      'addedAt': serializer.toJson<int>(addedAt),
+    };
+  }
+
+  PaperRow copyWith({
+    String? id,
+    String? itemId,
+    PaperFormat? format,
+    int? pageCount,
+    Uint8List? bytes,
+    int? addedAt,
+  }) => PaperRow(
+    id: id ?? this.id,
+    itemId: itemId ?? this.itemId,
+    format: format ?? this.format,
+    pageCount: pageCount ?? this.pageCount,
+    bytes: bytes ?? this.bytes,
+    addedAt: addedAt ?? this.addedAt,
+  );
+  PaperRow copyWithCompanion(PapersCompanion data) {
+    return PaperRow(
+      id: data.id.present ? data.id.value : this.id,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      format: data.format.present ? data.format.value : this.format,
+      pageCount: data.pageCount.present ? data.pageCount.value : this.pageCount,
+      bytes: data.bytes.present ? data.bytes.value : this.bytes,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaperRow(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('format: $format, ')
+          ..write('pageCount: $pageCount, ')
+          ..write('bytes: $bytes, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    itemId,
+    format,
+    pageCount,
+    $driftBlobEquality.hash(bytes),
+    addedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PaperRow &&
+          other.id == this.id &&
+          other.itemId == this.itemId &&
+          other.format == this.format &&
+          other.pageCount == this.pageCount &&
+          $driftBlobEquality.equals(other.bytes, this.bytes) &&
+          other.addedAt == this.addedAt);
+}
+
+class PapersCompanion extends UpdateCompanion<PaperRow> {
+  final Value<String> id;
+  final Value<String> itemId;
+  final Value<PaperFormat> format;
+  final Value<int> pageCount;
+  final Value<Uint8List> bytes;
+  final Value<int> addedAt;
+  final Value<int> rowid;
+  const PapersCompanion({
+    this.id = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.format = const Value.absent(),
+    this.pageCount = const Value.absent(),
+    this.bytes = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PapersCompanion.insert({
+    required String id,
+    required String itemId,
+    required PaperFormat format,
+    required int pageCount,
+    required Uint8List bytes,
+    required int addedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       itemId = Value(itemId),
+       format = Value(format),
+       pageCount = Value(pageCount),
+       bytes = Value(bytes),
+       addedAt = Value(addedAt);
+  static Insertable<PaperRow> custom({
+    Expression<String>? id,
+    Expression<String>? itemId,
+    Expression<String>? format,
+    Expression<int>? pageCount,
+    Expression<Uint8List>? bytes,
+    Expression<int>? addedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (itemId != null) 'item_id': itemId,
+      if (format != null) 'format': format,
+      if (pageCount != null) 'page_count': pageCount,
+      if (bytes != null) 'bytes': bytes,
+      if (addedAt != null) 'added_at': addedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PapersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? itemId,
+    Value<PaperFormat>? format,
+    Value<int>? pageCount,
+    Value<Uint8List>? bytes,
+    Value<int>? addedAt,
+    Value<int>? rowid,
+  }) {
+    return PapersCompanion(
+      id: id ?? this.id,
+      itemId: itemId ?? this.itemId,
+      format: format ?? this.format,
+      pageCount: pageCount ?? this.pageCount,
+      bytes: bytes ?? this.bytes,
+      addedAt: addedAt ?? this.addedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (format.present) {
+      map['format'] = Variable<String>(
+        $PapersTable.$converterformat.toSql(format.value),
+      );
+    }
+    if (pageCount.present) {
+      map['page_count'] = Variable<int>(pageCount.value);
+    }
+    if (bytes.present) {
+      map['bytes'] = Variable<Uint8List>(bytes.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<int>(addedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PapersCompanion(')
+          ..write('id: $id, ')
+          ..write('itemId: $itemId, ')
+          ..write('format: $format, ')
+          ..write('pageCount: $pageCount, ')
+          ..write('bytes: $bytes, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $SettingsEntriesTable extends SettingsEntries
     with TableInfo<$SettingsEntriesTable, SettingRow> {
   @override
@@ -1844,6 +2263,7 @@ abstract class _$VaultDatabase extends GeneratedDatabase {
   $VaultDatabaseManager get managers => $VaultDatabaseManager(this);
   late final $ItemsTable items = $ItemsTable(this);
   late final $CompletionsTable completions = $CompletionsTable(this);
+  late final $PapersTable papers = $PapersTable(this);
   late final $SettingsEntriesTable settingsEntries = $SettingsEntriesTable(
     this,
   );
@@ -1855,6 +2275,10 @@ abstract class _$VaultDatabase extends GeneratedDatabase {
     'completions_occurrence',
     'CREATE UNIQUE INDEX completions_occurrence ON completions (item_id, occurrence_on, coalesce(occurrence_minute, -1))',
   );
+  late final Index papersItem = Index(
+    'papers_item',
+    'CREATE INDEX papers_item ON papers (item_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1862,9 +2286,11 @@ abstract class _$VaultDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     items,
     completions,
+    papers,
     settingsEntries,
     itemsStatusDue,
     completionsOccurrence,
+    papersItem,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1874,6 +2300,13 @@ abstract class _$VaultDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('completions', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'items',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('papers', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -1940,6 +2373,25 @@ final class $$ItemsTableReferences
     ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_completionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PapersTable, List<PaperRow>> _papersRefsTable(
+    _$VaultDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.papers,
+    aliasName: 'items__id__papers__item_id',
+  );
+
+  $$PapersTableProcessedTableManager get papersRefs {
+    final manager = $$PapersTableTableManager(
+      $_db,
+      $_db.papers,
+    ).filter((f) => f.itemId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_papersRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -2073,6 +2525,31 @@ class $$ItemsTableFilterComposer
           }) => $$CompletionsTableFilterComposer(
             $db: $db,
             $table: $db.completions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> papersRefs(
+    Expression<bool> Function($$PapersTableFilterComposer f) f,
+  ) {
+    final $$PapersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.papers,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PapersTableFilterComposer(
+            $db: $db,
+            $table: $db.papers,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -2293,6 +2770,31 @@ class $$ItemsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> papersRefs<T extends Object>(
+    Expression<T> Function($$PapersTableAnnotationComposer a) f,
+  ) {
+    final $$PapersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.papers,
+      getReferencedColumn: (t) => t.itemId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PapersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.papers,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ItemsTableTableManager
@@ -2308,7 +2810,7 @@ class $$ItemsTableTableManager
           $$ItemsTableUpdateCompanionBuilder,
           (ItemRow, $$ItemsTableReferences),
           ItemRow,
-          PrefetchHooks Function({bool completionsRefs})
+          PrefetchHooks Function({bool completionsRefs, bool papersRefs})
         > {
   $$ItemsTableTableManager(_$VaultDatabase db, $ItemsTable table)
     : super(
@@ -2417,33 +2919,57 @@ class $$ItemsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({completionsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (completionsRefs) db.completions],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (completionsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      ItemRow,
-                      $ItemsTable,
-                      CompletionRow,
-                      $CompletionsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$ItemsTableReferences
-                          ._completionsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$ItemsTableReferences(db, table, p0).completionsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'item_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({completionsRefs = false, papersRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (completionsRefs) db.completions,
+                    if (papersRefs) db.papers,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (completionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ItemRow,
+                          $ItemsTable,
+                          CompletionRow,
+                          $CompletionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ItemsTableReferences
+                              ._completionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ItemsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).completionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
+                      if (papersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ItemRow,
+                          $ItemsTable,
+                          PaperRow,
+                          $PapersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ItemsTableReferences
+                              ._papersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ItemsTableReferences(db, table, p0).papersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'item_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -2460,7 +2986,7 @@ typedef $$ItemsTableProcessedTableManager =
       $$ItemsTableUpdateCompanionBuilder,
       (ItemRow, $$ItemsTableReferences),
       ItemRow,
-      PrefetchHooks Function({bool completionsRefs})
+      PrefetchHooks Function({bool completionsRefs, bool papersRefs})
     >;
 typedef $$CompletionsTableCreateCompanionBuilder =
     CompletionsCompanion Function({
@@ -2845,6 +3371,340 @@ typedef $$CompletionsTableProcessedTableManager =
       CompletionRow,
       PrefetchHooks Function({bool itemId})
     >;
+typedef $$PapersTableCreateCompanionBuilder = PapersCompanion Function({
+  required String id,
+  required String itemId,
+  required PaperFormat format,
+  required int pageCount,
+  required Uint8List bytes,
+  required int addedAt,
+  Value<int> rowid,
+});
+typedef $$PapersTableUpdateCompanionBuilder = PapersCompanion Function({
+  Value<String> id,
+  Value<String> itemId,
+  Value<PaperFormat> format,
+  Value<int> pageCount,
+  Value<Uint8List> bytes,
+  Value<int> addedAt,
+  Value<int> rowid,
+});
+
+final class $$PapersTableReferences
+    extends BaseReferences<_$VaultDatabase, $PapersTable, PaperRow> {
+  $$PapersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ItemsTable _itemIdTable(_$VaultDatabase db) =>
+      db.items.createAlias('papers__item_id__items__id');
+
+  $$ItemsTableProcessedTableManager get itemId {
+    final $_column = $_itemColumn<String>('item_id')!;
+
+    final manager = $$ItemsTableTableManager(
+      $_db,
+      $_db.items,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_itemIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PapersTableFilterComposer
+    extends Composer<_$VaultDatabase, $PapersTable> {
+  $$PapersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PaperFormat, PaperFormat, String> get format =>
+      $composableBuilder(
+        column: $table.format,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ItemsTableFilterComposer get itemId {
+    final $$ItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PapersTableOrderingComposer
+    extends Composer<_$VaultDatabase, $PapersTable> {
+  $$PapersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get bytes => $composableBuilder(
+    column: $table.bytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ItemsTableOrderingComposer get itemId {
+    final $$ItemsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableOrderingComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PapersTableAnnotationComposer
+    extends Composer<_$VaultDatabase, $PapersTable> {
+  $$PapersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PaperFormat, String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => column);
+
+  GeneratedColumn<int> get pageCount =>
+      $composableBuilder(column: $table.pageCount, builder: (column) => column);
+
+  GeneratedColumn<Uint8List> get bytes =>
+      $composableBuilder(column: $table.bytes, builder: (column) => column);
+
+  GeneratedColumn<int> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  $$ItemsTableAnnotationComposer get itemId {
+    final $$ItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.itemId,
+      referencedTable: $db.items,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.items,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PapersTableTableManager
+    extends
+        RootTableManager<
+          _$VaultDatabase,
+          $PapersTable,
+          PaperRow,
+          $$PapersTableFilterComposer,
+          $$PapersTableOrderingComposer,
+          $$PapersTableAnnotationComposer,
+          $$PapersTableCreateCompanionBuilder,
+          $$PapersTableUpdateCompanionBuilder,
+          (PaperRow, $$PapersTableReferences),
+          PaperRow,
+          PrefetchHooks Function({bool itemId})
+        > {
+  $$PapersTableTableManager(_$VaultDatabase db, $PapersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PapersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PapersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PapersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<PaperFormat> format = const Value.absent(),
+                Value<int> pageCount = const Value.absent(),
+                Value<Uint8List> bytes = const Value.absent(),
+                Value<int> addedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PapersCompanion(
+                id: id,
+                itemId: itemId,
+                format: format,
+                pageCount: pageCount,
+                bytes: bytes,
+                addedAt: addedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String itemId,
+                required PaperFormat format,
+                required int pageCount,
+                required Uint8List bytes,
+                required int addedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PapersCompanion.insert(
+                id: id,
+                itemId: itemId,
+                format: format,
+                pageCount: pageCount,
+                bytes: bytes,
+                addedAt: addedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PapersTable, PaperRow>(table),
+                  $$PapersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({itemId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (itemId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.itemId,
+                        referencedTable: $$PapersTableReferences._itemIdTable(
+                          db,
+                        ),
+                        referencedColumn: $$PapersTableReferences
+                            ._itemIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PapersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$VaultDatabase,
+      $PapersTable,
+      PaperRow,
+      $$PapersTableFilterComposer,
+      $$PapersTableOrderingComposer,
+      $$PapersTableAnnotationComposer,
+      $$PapersTableCreateCompanionBuilder,
+      $$PapersTableUpdateCompanionBuilder,
+      (PaperRow, $$PapersTableReferences),
+      PaperRow,
+      PrefetchHooks Function({bool itemId})
+    >;
 typedef $$SettingsEntriesTableCreateCompanionBuilder =
     SettingsEntriesCompanion Function({
       required String key,
@@ -3002,6 +3862,8 @@ class $VaultDatabaseManager {
       $$ItemsTableTableManager(_db, _db.items);
   $$CompletionsTableTableManager get completions =>
       $$CompletionsTableTableManager(_db, _db.completions);
+  $$PapersTableTableManager get papers =>
+      $$PapersTableTableManager(_db, _db.papers);
   $$SettingsEntriesTableTableManager get settingsEntries =>
       $$SettingsEntriesTableTableManager(_db, _db.settingsEntries);
 }

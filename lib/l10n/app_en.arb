@@ -1672,7 +1672,7 @@
       }
     }
   },
-  "aboutBody": "Paper to reminder. Bills, appointments, expiry dates and medicine times, offline, in English and Urdu.",
+  "aboutBody": "Paper to reminder. Bills, appointments, expiry dates and medicine times, in English and Urdu. Everything but reading a paper works offline.",
   "@aboutBody": {
     "description": "One line about what the app does."
   },
@@ -2026,5 +2026,82 @@
   "captureProblemSeveral": "Share one paper at a time.",
   "@captureProblemSeveral": {
     "description": "Shown when several files are shared to Yaadi at once."
+  },
+  "itemPapersTitle": "Paper",
+  "@itemPapersTitle": {
+    "description": "Heading on an item page above the photos and PDFs kept with the item."
+  },
+  "readPaper": "Read it for me",
+  "@readPaper": {
+    "description": "Button on the paper screen: sends the paper to the reading server to fill in the details."
+  },
+  "readingProgress": "Reading the paper. This can take up to a minute.",
+  "@readingProgress": {
+    "description": "Shown while the reading server reads a paper."
+  },
+  "readConsentTitle": "Send this paper to be read?",
+  "@readConsentTitle": {
+    "description": "Title of the question asked before the first paper is sent for reading."
+  },
+  "readConsentBody": "Yaadi sends the photo or PDF to its reading server, which asks Claude, an AI made by Anthropic, to read the details. Our server keeps nothing. Anthropic deletes it within 30 days, or keeps it longer only if it is flagged for breaking Anthropic's usage policy, and does not train its models on it. You check every detail before anything is saved.",
+  "@readConsentBody": {
+    "description": "Body of the question asked before the first paper is sent. Must stay accurate to Anthropic's API retention terms."
+  },
+  "readConsentAgree": "Send and read",
+  "@readConsentAgree": {
+    "description": "Button that agrees to send papers for reading."
+  },
+  "readProblemOffline": "Couldn't reach the reading server. Check your connection, or type the details.",
+  "@readProblemOffline": {
+    "description": "Shown when a paper could not be sent."
+  },
+  "readProblemUnreadable": "Yaadi couldn't find the details on this paper. Type them in instead.",
+  "@readProblemUnreadable": {
+    "description": "Shown when the paper had nothing Yaadi could read."
+  },
+  "readProblemBusy": "Too many papers were read in the last hour. Try again later, or type the details.",
+  "@readProblemBusy": {
+    "description": "Shown when the reading server's hourly limit is reached."
+  },
+  "readProblemUnavailable": "Reading isn't working right now. Try again later, or type the details.",
+  "@readProblemUnavailable": {
+    "description": "Shown when the reading server failed or took too long."
+  },
+  "readReviewTitle": "Read from the paper",
+  "@readReviewTitle": {
+    "description": "Heading of the card at the top of the editor after a paper is read."
+  },
+  "readReviewBody": "Check each detail against the paper before saving.",
+  "@readReviewBody": {
+    "description": "Under the heading of the review card."
+  },
+  "readReviewCheck": "Not sure, check this",
+  "@readReviewCheck": {
+    "description": "Next to a value the reader was not sure of."
+  },
+  "readReviewMissing": "Couldn't read this, type it in",
+  "@readReviewMissing": {
+    "description": "Next to a value the reader saw but could not use."
+  },
+  "readMedicineNote": "Yaadi never suggests a dose or a time. Type the times from the prescription.",
+  "@readMedicineNote": {
+    "description": "On the review card for a medicine."
+  },
+  "settingsReading": "Read papers with Claude",
+  "@settingsReading": {
+    "description": "Settings switch: whether papers may be sent for reading."
+  },
+  "settingsReadingHint": "A paper is sent to Yaadi's reading server and Anthropic only when you tap Read it for me.",
+  "@settingsReadingHint": {
+    "description": "Under the reading switch in Settings."
+  },
+  "readReviewSource": "On the paper: “{source}”",
+  "@readReviewSource": {
+    "description": "Under a value on the review card: the words on the paper it was read from.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
   }
 }

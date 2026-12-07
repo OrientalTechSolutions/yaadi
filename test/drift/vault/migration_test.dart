@@ -6,6 +6,7 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart';
+import 'package:yaadi/features/capture/domain/captured_paper.dart';
 import 'package:yaadi/features/items/domain/completion.dart';
 import 'package:yaadi/features/items/domain/item_category.dart';
 import 'package:yaadi/features/items/domain/item_kind.dart';
@@ -43,7 +44,7 @@ void main() {
     // "Update Yaadi" instead of failing to list any item.
     expect(
       GeneratedHelper.versions.last,
-      1,
+      2,
       reason: 'Pin the names below again for the new version',
     );
     expect(ItemKind.values.map((value) => value.name), [
@@ -76,6 +77,9 @@ void main() {
       'done',
       'skipped',
     ]);
+    expect(PaperFormat.values.map((value) => value.name), ['jpeg', 'pdf']);
+    // The papers table's CHECK spells this out.
+    expect(maxPaperBytes, 8388608);
   });
 
   group('upgrades', () {

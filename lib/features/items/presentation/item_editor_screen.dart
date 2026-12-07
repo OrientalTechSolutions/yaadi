@@ -16,6 +16,9 @@ import '../../../core/widgets/content_list_view.dart';
 import '../../../core/widgets/messenger.dart';
 import '../../../core/widgets/user_text.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../capture/domain/captured_paper.dart';
+import '../../capture/domain/paper_reading.dart';
+import '../../capture/presentation/paper_reading_card.dart';
 import '../../demo/application/demo_providers.dart';
 import '../../demo/presentation/demo_badge.dart';
 import '../../settings/application/settings_controller.dart';
@@ -24,6 +27,7 @@ import '../domain/item.dart';
 import '../domain/item_category.dart';
 import '../domain/item_draft.dart';
 import '../domain/item_kind.dart';
+import '../domain/item_paper.dart';
 import '../domain/recurrence.dart';
 import '../domain/reference.dart';
 import 'item_labels.dart';
@@ -39,9 +43,16 @@ const _pastYears = 5;
 
 /// Adds an item, or edits [item].
 class ItemEditorScreen extends ConsumerStatefulWidget {
-  const ItemEditorScreen({super.key, this.item});
+  const ItemEditorScreen({super.key, this.item, this.paper, this.reading});
 
   final Item? item;
+
+  /// A captured paper, kept with the item once a new one is saved.
+  final CapturedPaper? paper;
+
+  /// What the reading server found on [paper]: the fields start filled in
+  /// from it, under a card for the user to check them against the paper.
+  final PaperReading? reading;
 
   @override
   ConsumerState<ItemEditorScreen> createState() => _ItemEditorScreenState();
@@ -87,12 +98,17 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
     _initial = item == null
         ? ItemDraft.blank(currency: currency)
         : ItemDraft.of(item, currency: currency);
-    _draft = _initial;
-    _categoryChosen = item != null;
-    _title = TextEditingController(text: _initial.title);
-    _amount = TextEditingController(text: _initial.amountText);
-    _notes = TextEditingController(text: _initial.notes);
-    _reference = TextEditingController(text: _initial.reference);
+    final reading = widget.reading;
+    // A read paper starts filled in but not unchanged, so leaving still asks
+    // before the reading is thrown away.
+    _draft = item == null && reading != null
+        ? reading.toDraft(householdCurrency: currency)
+        : _initial;
+    _categoryChosen = item != null || reading != null;
+    _title = TextEditingController(text: _draft.title);
+    _amount = TextEditingController(text: _draft.amountText);
+    _notes = TextEditingController(text: _draft.notes);
+    _reference = TextEditingController(text: _draft.reference);
     for (final controller in [_title, _amount, _notes, _reference]) {
       // Keeps the discard check and live problems current while typing.
       controller.addListener(_rebuild);
@@ -147,6 +163,10 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
           maxWidth: 640,
           bottom: 32,
           children: [
+            if (widget.reading case final reading? when original == null) ...[
+              PaperReadingCard(reading: reading),
+              const SizedBox(height: 20),
+            ],
             _KindPicker(kind: draft.kind, onChanged: _changeKind),
             const SizedBox(height: 20),
             AutoDirectionField(
@@ -304,14 +324,24 @@ class _ItemEditorScreenState extends ConsumerState<ItemEditorScreen> {
     final navigator = Navigator.of(context);
     final controller = ref.read(itemsControllerProvider.notifier);
     final original = widget.item;
+    final now = ref.read(clockProvider)();
+    final newId = ref.read(idGeneratorProvider);
     final item = _current.toItem(
       locale: locale,
-      now: ref.read(clockProvider)(),
+      now: now,
       original: original,
-      id: original == null ? ref.read(idGeneratorProvider)() : null,
+      id: original == null ? newId() : null,
     );
+    final paper = widget.paper;
 
-    final result = await controller.save(item, isNew: original == null);
+    final result = await controller.save(
+      item,
+      isNew: original == null,
+      papers: [
+        if (original == null && paper != null)
+          ItemPaper.from(paper, id: newId(), itemId: item.id, addedAt: now),
+      ],
+    );
     if (!mounted) return;
     switch (result) {
       case ItemWritten(:final undo):

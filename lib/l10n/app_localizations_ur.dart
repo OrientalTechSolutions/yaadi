@@ -1213,7 +1213,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get aboutBody =>
-      'کاغذ سے یاد دہانی تک۔ بل، اپوائنٹمنٹ، میعاد کی تاریخیں اور دوا کے اوقات، آف لائن، اردو اور انگریزی میں۔';
+      'کاغذ سے یاد دہانی تک۔ بل، اپوائنٹمنٹ، میعاد کی تاریخیں اور دوا کے اوقات، اردو اور انگریزی میں۔ کاغذ پڑھوانے کے سوا سب کچھ آف لائن چلتا ہے۔';
 
   @override
   String aboutMaker(String maker) {
@@ -1487,4 +1487,68 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get captureProblemSeveral => 'ایک وقت میں ایک ہی کاغذ شیئر کریں۔';
+
+  @override
+  String get itemPapersTitle => 'کاغذ';
+
+  @override
+  String get readPaper => 'میرے لیے پڑھیں';
+
+  @override
+  String get readingProgress =>
+      'کاغذ پڑھا جا رہا ہے۔ اس میں ایک منٹ تک لگ سکتا ہے۔';
+
+  @override
+  String get readConsentTitle => 'یہ کاغذ پڑھنے کے لیے بھیجیں؟';
+
+  @override
+  String get readConsentBody =>
+      'یادی تصویر یا پی ڈی ایف اپنے سرور کو بھیجتا ہے، جو اینتھروپک کی بنائی ہوئی اے آئی، کلاڈ، سے تفصیل پڑھواتا ہے۔ ہمارا سرور کچھ محفوظ نہیں رکھتا۔ اینتھروپک اسے 30 دن کے اندر مٹا دیتا ہے، اور زیادہ دیر صرف تب رکھتا ہے جب اس پر اینتھروپک کے استعمال کے اصول توڑنے کا شبہ ہو۔ اینتھروپک اس سے اپنے ماڈل نہیں سکھاتا۔ کچھ بھی محفوظ ہونے سے پہلے آپ ہر تفصیل خود دیکھتے ہیں۔';
+
+  @override
+  String get readConsentAgree => 'بھیجیں اور پڑھیں';
+
+  @override
+  String get readProblemOffline =>
+      'پڑھنے والے سرور تک نہیں پہنچ سکے۔ انٹرنیٹ دیکھیں، یا تفصیل خود لکھیں۔';
+
+  @override
+  String get readProblemUnreadable =>
+      'یادی کو اس کاغذ پر تفصیل نہیں ملی۔ تفصیل خود لکھیں۔';
+
+  @override
+  String get readProblemBusy =>
+      'پچھلے ایک گھنٹے میں بہت زیادہ کاغذ پڑھے گئے۔ کچھ دیر بعد کوشش کریں، یا تفصیل خود لکھیں۔';
+
+  @override
+  String get readProblemUnavailable =>
+      'ابھی پڑھنا کام نہیں کر رہا۔ کچھ دیر بعد کوشش کریں، یا تفصیل خود لکھیں۔';
+
+  @override
+  String get readReviewTitle => 'کاغذ سے پڑھا گیا';
+
+  @override
+  String get readReviewBody => 'محفوظ کرنے سے پہلے ہر تفصیل کاغذ سے ملا لیں۔';
+
+  @override
+  String get readReviewCheck => 'یقین نہیں، اسے دیکھ لیں';
+
+  @override
+  String get readReviewMissing => 'یہ پڑھا نہیں جا سکا، خود لکھیں';
+
+  @override
+  String get readMedicineNote =>
+      'یادی کبھی خوراک یا وقت خود نہیں بتاتا۔ نسخے سے اوقات خود لکھیں۔';
+
+  @override
+  String get settingsReading => 'کلاڈ سے کاغذ پڑھوائیں';
+
+  @override
+  String get settingsReadingHint =>
+      'کاغذ یادی کے سرور اور اینتھروپک کو صرف تب بھیجا جاتا ہے جب آپ \"میرے لیے پڑھیں\" دبائیں۔';
+
+  @override
+  String readReviewSource(String source) {
+    return 'کاغذ پر: “$source”';
+  }
 }

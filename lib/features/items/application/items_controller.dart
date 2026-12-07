@@ -4,6 +4,7 @@ import '../../../core/storage/storage_failure.dart';
 import '../data/item_repository.dart';
 import '../domain/item.dart';
 import '../domain/item_change.dart';
+import '../domain/item_paper.dart';
 import 'items_providers.dart';
 
 /// What became of a save, a delete or an undo.
@@ -41,11 +42,15 @@ class ItemsController extends Notifier<Set<String>> {
 
   bool isPending(String itemId) => state.contains(itemId);
 
-  /// Adds [item], or replaces the stored one if it is still at
-  /// `item.revision`.
-  Future<ItemWriteResult> save(Item item, {required bool isNew}) => _write(
+  /// Adds [item] with [papers], or replaces the stored one if it is still
+  /// at `item.revision`.
+  Future<ItemWriteResult> save(
+    Item item, {
+    required bool isNew,
+    List<ItemPaper> papers = const [],
+  }) => _write(
     item.id,
-    (items) => isNew ? items.create(item) : items.update(item),
+    (items) => isNew ? items.create(item, papers: papers) : items.update(item),
   );
 
   /// Deletes [item] and its history; [undo] puts both back.

@@ -5,6 +5,7 @@ import '../../demo/application/demo_providers.dart';
 import '../data/item_repository.dart';
 import '../domain/completion.dart';
 import '../domain/item.dart';
+import '../domain/item_paper.dart';
 
 /// The active item repository: the vault, a demo household in memory, or
 /// the web demo's browser session. Only read below the vault gate, where
@@ -35,4 +36,12 @@ final completionsProvider = FutureProvider.autoDispose
       ref.watch(itemProvider(id).select((item) => item.value?.revision));
       final history = await ref.watch(itemRepositoryProvider).completionsOf(id);
       return history.reversed.toList();
+    });
+
+/// The papers kept with an item, oldest first. Read when its page opens,
+/// never with the list: each can be several megabytes.
+final papersProvider = FutureProvider.autoDispose
+    .family<List<ItemPaper>, String>((ref, id) async {
+      ref.watch(itemProvider(id).select((item) => item.value?.revision));
+      return ref.watch(itemRepositoryProvider).papersOf(id);
     });

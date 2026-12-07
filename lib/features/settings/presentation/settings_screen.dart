@@ -8,6 +8,7 @@ import '../../../core/widgets/messenger.dart';
 import '../../../core/widgets/user_text.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../vault/app_storage.dart';
+import '../../capture/application/capture_providers.dart';
 import '../../demo/application/demo_controller.dart';
 import '../../demo/application/demo_providers.dart';
 import '../../demo/domain/demo_household.dart';
@@ -101,6 +102,15 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.settingsLargeText),
             subtitle: Text(l10n.settingsLargeTextHint),
           ),
+          if (ref.watch(readingAvailableProvider)) ...[
+            const Divider(),
+            SwitchListTile(
+              value: settings.readingAgreed,
+              onChanged: (agreed) => _setReading(context, controller, agreed),
+              title: Text(l10n.settingsReading),
+              subtitle: Text(l10n.settingsReadingHint),
+            ),
+          ],
           const Divider(),
           const _DemoSection(),
           // A demo household brings its own currency.
@@ -316,6 +326,35 @@ class _AboutSection extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Turning reading on asks the same question as the first Read it for me,
+/// so nobody agrees without seeing where papers go.
+Future<void> _setReading(
+  BuildContext context,
+  SettingsController controller,
+  bool agreed,
+) async {
+  if (!agreed) return controller.setReadingAgreed(false);
+  final l10n = AppLocalizations.of(context);
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.settingsReading),
+      content: SingleChildScrollView(child: Text(l10n.readConsentBody)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(l10n.readConsentAgree),
+        ),
+      ],
+    ),
+  );
+  if (confirmed == true) await controller.setReadingAgreed(true);
 }
 
 class _SectionHeader extends StatelessWidget {

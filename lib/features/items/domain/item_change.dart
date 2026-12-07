@@ -2,6 +2,7 @@ import 'package:meta/meta.dart';
 
 import 'completion.dart';
 import 'item.dart';
+import 'item_paper.dart';
 
 /// One atomic write to a single item and its completions.
 ///
@@ -16,11 +17,18 @@ final class ItemChange {
     required this.after,
     this.addCompletions = const [],
     this.removeCompletionIds = const [],
+    this.addPapers = const [],
   });
 
-  /// Adds [item], which must not exist yet. Its revision is kept as given.
-  factory ItemChange.create(Item item) =>
-      ItemChange(itemId: item.id, expectedRevision: null, after: item);
+  /// Adds [item], which must not exist yet, with [papers]. Its revision is
+  /// kept as given.
+  factory ItemChange.create(Item item, {List<ItemPaper> papers = const []}) =>
+      ItemChange(
+        itemId: item.id,
+        expectedRevision: null,
+        after: item,
+        addPapers: papers,
+      );
 
   /// Replaces the stored item with [edited], provided the stored revision
   /// still equals `edited.revision`. The repository writes revision + 1.
@@ -36,8 +44,8 @@ final class ItemChange {
     removeCompletionIds: removeCompletionIds,
   );
 
-  /// Deletes [item] and its completions if it is still at the revision the
-  /// caller saw.
+  /// Deletes [item], its completions and its papers if it is still at the
+  /// revision the caller saw.
   factory ItemChange.delete(Item item) =>
       ItemChange(itemId: item.id, expectedRevision: item.revision, after: null);
 
@@ -51,6 +59,10 @@ final class ItemChange {
 
   final List<Completion> addCompletions;
   final List<String> removeCompletionIds;
+
+  /// Papers to keep with the item. Only an item being added gets papers
+  /// this way, so undoing any other write never has to take one away.
+  final List<ItemPaper> addPapers;
 }
 
 /// Everything needed to put an item back the way it was before one write.
@@ -66,6 +78,7 @@ final class UndoSnapshot {
     required this.writtenRevision,
     this.added = const [],
     this.removed = const [],
+    this.removedPapers = const [],
   });
 
   /// The repository that made the write. An undo is only ever applied there:
@@ -83,6 +96,9 @@ final class UndoSnapshot {
 
   final List<Completion> added;
   final List<Completion> removed;
+
+  /// The papers a delete took away, put back with the item.
+  final List<ItemPaper> removedPapers;
 
   /// One snapshot that undoes this write and [next], made on top of it,
   /// together: the item goes back to [before] and every completion either
@@ -108,6 +124,7 @@ final class UndoSnapshot {
         for (final completion in next.removed)
           if (!addedHere.contains(completion.id)) completion,
       ],
+      removedPapers: [...removedPapers, ...next.removedPapers],
     );
   }
 
@@ -123,13 +140,15 @@ final class UndoSnapshot {
           : before,
       addCompletions: removed,
       removeCompletionIds: [for (final completion in added) completion.id],
+      addPapers: removedPapers,
     );
   }
 
   @override
   String toString() =>
       'UndoSnapshot($itemId, before: $before, written: $writtenRevision, '
-      '+${added.length}/-${removed.length} completions)';
+      '+${added.length}/-${removed.length} completions, '
+      '-${removedPapers.length} papers)';
 }
 
 /// The outcome of [ItemChange] or an undo.

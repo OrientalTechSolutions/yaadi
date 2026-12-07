@@ -6,6 +6,9 @@
          and update receivers put scheduled reminders back after a restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <!-- Read it for me sends a paper to the reading server (M3). Nothing
+         else in the app goes online. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- allowBackup covers API 30 and below. From API 31 it no longer stops
          device-to-device transfer, so data_extraction_rules.xml does the work
          there (ARCHITECTURE.md section 5.7). -->
