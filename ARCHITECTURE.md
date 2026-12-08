@@ -30,7 +30,7 @@ Versions and APIs were checked on Flutter 3.47.8 and Dart 3.13.7 by running them
 | Web demo | `web` 1.1.2 | `window.sessionStorage` only |
 | Fonts | Noto Nastaliq Urdu (OFL), Roboto (Apache-2.0) | Bundled; Roboto copied from the pinned Flutter SDK |
 | Links | `url_launcher` 6.3.3 | The About links and the web picker's source link open in the browser |
-| Reminders | `flutter_local_notifications` 22.3.3, `timezone` 0.11.2, `flutter_timezone` 5.1.1 | Scheduled notifications on phones (section 18); the web demo has none |
+| Reminders | `flutter_local_notifications` 23.0.4, `timezone` 0.11.2, `flutter_timezone` 5.1.1 | Scheduled notifications on phones (section 18); the web demo has none |
 
 Not used: the end-of-life `sqlcipher_flutter_libs`, codegen for a few models (`riverpod_generator`, `freezed`), a router for four tabs, and `shared_preferences` (phone settings live in the vault).
 
@@ -364,7 +364,7 @@ The Noto Nastaliq Urdu and Roboto licences ship in `assets/fonts` and appear on 
 
 ### Reminders
 
-`flutter_local_notifications` 22.3, `timezone` 0.11 (the 10-year database) and `flutter_timezone` 5.1. The plugin keeps scheduled notifications in Android's alarm system and its boot and update receivers put them back after a restart or an app update.
+`flutter_local_notifications` 23.0, `timezone` 0.11 (the 10-year database) and `flutter_timezone` 5.1. The plugin keeps scheduled notifications in Android's alarm system and its boot and update receivers put them back after a restart or an app update.
 
 - **One pure plan.** `planReminders` (`features/reminders/domain`) turns the items, today, the current minute and the Settings choices into wall-clock reminders, soonest first, at most 150 on Android (Samsung refuses more than 500 alarms per app; iOS keeps 64). The app runs it on launch, on every resume and 0.8 seconds after any change to items, today's marks, Settings or the language, then replaces the whole schedule. That is what repairs reminders after edits, completions, midnight and time-zone changes: nothing is patched in place.
 - **What is reminded.** Bills the day before and on the day, at the bill's time or the reminder time (9:00 unless changed); tasks on the day; appointments the day before and an hour before their time, or on the day when untimed; expiry dates 30, 7 and 1 days before and on the day; each typed medicine time for three days ahead, minus today's marked ones; one-off medicine times. Only what is still ahead: an overdue item appears in the morning summary instead of nagging on its own. The morning summary is the Today screen's summary computed for each of the next seven mornings, skipped on quiet days.

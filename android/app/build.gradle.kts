@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.orientaltechsolutions.yaadi"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 and receive_sharing_intent compile
+    // against API 37; the app follows. targetSdk stays Flutter's default.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
